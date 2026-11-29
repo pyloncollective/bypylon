@@ -228,11 +228,15 @@
       defaults: {
         headline: 'Costume & Styling · Production Design',
         infoSubtitle: 'Costume Designer, Stylist & Art Director · Pylon Pictures',
+        bio: 'Dickson Ntiamoah is a Toronto-based creative specializing in costume styling, clothing, and merchandise design for artists and musicians across the city.\n\nWorking across screenprinting, custom dyeing, and textile manipulation, he brings cohesive visual worlds and physical garments to life for music videos, runway fashion shows, commercial drops, and multimedia productions.',
         primaryCraft: 'Costume Design & Styling, Screenprinting & Textile Fabrication',
         secondaryCraft: 'Production Design, Acting, Lighting & Gaffer',
         contactScopes: 'Costume Design & Styling, Custom Apparel / Screenprinting, Production Design, Commercial Wardrobe',
-        gear: '',
-        tags: ['Costume & Styling', 'Production Design', 'Gaffer / Lighting', 'Acting / Casting']
+        gear: 'Adobe Illustrator, Adobe Photoshop, Inkscape, Vectorcraft, Screenprinting, Dye',
+        tags: ['Costume & Styling', 'Production Design', 'Gaffer / Lighting', 'Acting / Casting'],
+        instagramUrl: 'https://www.instagram.com/dr4conian/',
+        reelUrl: '../assets/videos/dickson-reel-loop.mp4',
+        heroPosterUrl: '../assets/images/dickson/opening-poster.jpg'
       }
     },
     daniel: {
@@ -251,18 +255,24 @@
       }
     },
     misan: {
-      name: 'Misan Edema',
+      name: 'Oritsemisan Edema',
       slug: 'misan-edema',
       email: 'misan@pylonpictures.com',
       hash: 'fcb963fdd03693fb9020c3e167e84037c4aefbd3aa624c13de857e7a3d8b8a53',
       defaults: {
-        headline: 'Producer · Grants & Sourcing · 1st AD',
-        infoSubtitle: 'Producer & Client Strategy · Pylon Pictures',
-        primaryCraft: 'Producing, Client & Resource Sourcing, Production Grants',
-        secondaryCraft: '1st AD, Directing, Marketing, Cinematography, Photography, Writing',
-        contactScopes: 'Commercial Producing, Brand Partnerships, 1st AD, Grant Strategy, Directing & Photo',
+        headline: 'Film Producer & Brand Marketing Specialist',
+        infoSubtitle: 'Film & Video Production | Marketing Management | Brand Strategy · Pylon Pictures',
+        primaryCraft: 'Film Producing, Marketing Strategist & Account Management',
+        secondaryCraft: 'Experiential Marketing Producer, Campaign Management, Production Manager, Line Producer & Assistant Director',
+        contactScopes: 'Short Films, Music Videos, Commercials, Docuseries, Documentaries, Brand Activations, Live Events, Exhibitions',
         gear: '',
-        tags: ['Producer / EP', '1st AD', 'Director', 'Cinematographer (DP)', 'Photography', 'Writer']
+        tags: ['Producer / EP', '1st AD', 'Director', 'Photography'],
+        personalSiteUrl: 'https://www.thirty8.xyz/',
+        personalSiteLabel: '38.',
+        instagramUrl: 'https://www.instagram.com/misanedema_38/',
+        videoChannelUrl: 'https://youtube.com/@thirty8_xyz',
+        reelUrl: '../assets/videos/misan-reel-loop.mp4',
+        heroPosterUrl: '../assets/images/misan/opening-poster.jpg'
       }
     },
     justin: {

@@ -110,6 +110,12 @@
   const rows = $$('.programme-row', listEl);
 
   // Render Information Index Table
+  const actionLabelFor = (p) => {
+    if (Array.isArray(p.gallery) && p.gallery.length) return 'View series';
+    if (p.externalUrl) return p.externalCueLabel || 'View feature';
+    return 'Watch film';
+  };
+
   if (indexListEl) {
     indexListEl.innerHTML = projects
       .map(
@@ -119,7 +125,7 @@
             <span class="index-list__title"><i>${pad(i + 1)}</i><span>${esc(p.title)}</span></span>
             <span class="index-list__kind">${esc(p.kind)}${p.year ? ` (${esc(p.year)})` : ''}</span>
             <span class="index-list__roles">${esc(p.roles)}</span>
-            <span class="index-list__watch">${Array.isArray(p.gallery) && p.gallery.length ? 'View series &rarr;' : 'Watch film &rarr;'}</span>
+            <span class="index-list__watch">${esc(actionLabelFor(p))} &rarr;</span>
           </a>
         </li>`
       )
@@ -377,12 +383,12 @@
       cueEl.classList.remove('is-instant');
     }
 
-    const isSeries = Array.isArray(proj.gallery) && proj.gallery.length > 0;
+    const actLbl = actionLabelFor(proj);
     cueKind.textContent = proj.kind || '';
     cueRoles.textContent = proj.roles || '';
-    cueWatch.textContent = isSeries ? 'View series' : 'Watch film';
+    cueWatch.textContent = actLbl;
     cueWatch.href = `#/${proj.slug}`;
-    if (pointerEl) pointerEl.textContent = isSeries ? 'View series' : 'Watch film';
+    if (pointerEl) pointerEl.textContent = actLbl;
   }
 
   function selectIndex(i, { force = false, isOpening = false } = {}) {
@@ -596,7 +602,8 @@
       N > 0;
 
     if (armed) {
-      const dwell = state.index < 0 ? DWELL_OPEN : DWELL_ITEM;
+      const openDwell = (DATA.landing && Number(DATA.landing.dwellMs) > 0) ? Number(DATA.landing.dwellMs) : DWELL_OPEN;
+      const dwell = state.index < 0 ? openDwell : DWELL_ITEM;
       const from = Math.max(currentPlate.mountedAt, state.lastInput);
       prog = (t - from) / dwell;
       if (prog >= 1) {
@@ -673,6 +680,16 @@
             <strong>${esc(proj.title)}</strong>
             <span>${esc(proj.kind || 'Campaign Film')}</span>
             <a href="${esc(cleanIg)}" target="_blank" rel="noopener" style="margin-top:8px; display:inline-block; padding:10px 18px; background:var(--orange); color:var(--paper); font-weight:800; letter-spacing:0.08em;">Watch Campaign on Instagram &nearr;</a>
+          </div>
+        </div>`;
+    } else if (proj.externalUrl) {
+      filmFrame.innerHTML = `
+        <div class="film__placeholder" style="border-style:solid; border-color:rgba(244,243,239,0.18);">
+          ${proj.still ? `<img src="${esc(proj.still)}" alt="" style="opacity:0.42;">` : ''}
+          <div class="film__placeholder-copy">
+            <strong>${esc(proj.title)}</strong>
+            <span>${esc(proj.kind || '')}${proj.roles ? ` &middot; ${esc(proj.roles)}` : ''}</span>
+            <a href="${esc(proj.externalUrl)}" target="_blank" rel="noopener" style="margin-top:8px; display:inline-block; padding:10px 18px; background:var(--orange); color:var(--paper); font-weight:800; letter-spacing:0.08em;">${esc(proj.externalLabel || 'Open Feature')} &nearr;</a>
           </div>
         </div>`;
     } else {
