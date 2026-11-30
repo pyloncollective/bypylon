@@ -227,13 +227,24 @@
       email: 'declan@pylonpictures.com',
       hash: '55e636edc1d7ebf3ec756d97dd6c8b1b0bdb4c191105e17c116301eeac037658',
       defaults: {
-        headline: 'Executive Producer · Director · Gaffer',
-        infoSubtitle: 'Executive Producer & Director · Pylon Pictures',
-        primaryCraft: 'Executive Producing, Line Producing, Directing',
-        secondaryCraft: 'Camera Operating, Lighting & Gaffer, Commercial Bidding',
+        headline: 'Director · Producer',
+        infoSubtitle: 'Director & Producer · Pylon Pictures',
+        bio: "Declan McKenna is a Toronto-based director and producer who loves the game. He has interests in narrative film, documentary, music videos, and commercials; If there's a strong concept and some creative freedom, he's in.",
+        primaryCraft: 'Directing, Producer',
+        secondaryCraft: '',
         contactScopes: 'Commercial Production, Executive / Line Producing, Directing, Gaffer / Lighting, Full Crew Bid',
         gear: '',
-        tags: ['Producer / EP', 'Director', 'Gaffer / Lighting', 'Camera / AC']
+        tags: ['Producer / EP', 'Director', 'Editor'],
+        heroPosterUrl: '../assets/images/jackson/beer-league.jpg',
+        awardsAndPress: "Buddies — Official Selection, TIFF '26 & VIFF '26",
+        projects: [
+          { id: 'proj_1795996768812_69n9', title: 'Beer League — Lady Marge', category: 'Music Video', year: '2026', banner: 'Pylon Production', role: 'Director', clientOrArtist: '', watchUrl: 'https://www.youtube.com/watch?v=zOgTcW_rOoQ', stillPreviewUrl: '../assets/images/jackson/beer-league.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'proj_1795997939661_3pbj', title: 'Buddies (Short Film)', category: 'Narrative Short', year: '2026', banner: 'Pylon Production', role: 'Producer', clientOrArtist: "TIFF '26, VIFF '26", watchUrl: 'https://www.youtube.com/watch?v=7PwQh_ce5Lk', stillPreviewUrl: '../assets/images/jordan/buddies.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: "TIFF '26, VIFF '26", featured: true, gallery: [] },
+          { id: 'proj_1795998059352_5svu', title: 'Black Smoke — Lady Marge', category: 'Live Performance', year: '2026', banner: 'Pylon Production', role: 'Director', clientOrArtist: '', watchUrl: 'https://www.youtube.com/watch?v=T5aaxCsCRVA', stillPreviewUrl: '../assets/images/declan/black-smoke.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'proj_1795998172527_gxzb', title: 'Heal — insyt.', category: 'Music Video', year: '2026', banner: 'Pylon Production', role: 'Co-Director', clientOrArtist: '', watchUrl: 'https://www.youtube.com/watch?v=2i1VwJyLIs0', stillPreviewUrl: '../assets/images/mason/insyt-heal.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'proj_1795998511038_o2co', title: '360 — insyt.', category: 'Music Video', year: '2026', banner: 'Pylon Production', role: 'Producer', clientOrArtist: '', watchUrl: 'https://www.youtube.com/watch?v=CKdqD851gQ0', stillPreviewUrl: '../assets/images/mason/insyt-360.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'proj_1795998543345_3ay0', title: 'Toll — insyt.', category: 'Music Video', year: '2026', banner: 'Pylon Production', role: 'Producer', clientOrArtist: '', watchUrl: 'https://www.youtube.com/watch?v=chQBG5lTCnM', stillPreviewUrl: '../assets/images/mason/insyt-toll.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] }
+        ]
       }
     },
     maya: {
@@ -282,7 +293,16 @@
         tags: ['Costume & Styling', 'Production Design', 'Gaffer / Lighting', 'Acting / Casting'],
         instagramUrl: 'https://www.instagram.com/dr4conian/',
         reelUrl: '../assets/videos/dickson-reel-loop.mp4',
-        heroPosterUrl: '../assets/images/dickson/opening-poster.jpg'
+        heroPosterUrl: '../assets/images/dickson/opening-poster.jpg',
+        projects: [
+          { id: 'di1', title: 'Lady Marge — Beer League', category: 'Live Performance', clientOrArtist: 'Lady Marge', year: '2026', banner: 'Pylon Production', role: 'Costume Designer', watchUrl: 'https://www.youtube.com/watch?v=zOgTcW_rOoQ', stillPreviewUrl: '../assets/images/dickson/beer-league.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'di2', title: 'Lost Signal Fashion Show — FiftyFive', category: 'Design / 3D / Apparel', clientOrArtist: 'Fifty Five', year: '2026', banner: 'Personal / External Credit', role: 'Creative Apparel Manager', watchUrl: '', stillPreviewUrl: '', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'di3', title: '"Retired Hooper" Product Drop', category: 'Commercial / Spec', clientOrArtist: 'AWWC', year: '2026', banner: 'Personal / External Credit', role: 'Head Screenprinter', watchUrl: 'https://photos.app.goo.gl/Y9qRfQJHVqUbu2xW6', stillPreviewUrl: '', stillsDriveUrl: 'https://photos.app.goo.gl/Y9qRfQJHVqUbu2xW6', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'di4', title: 'Article @ TOFW', category: 'Photography Series', clientOrArtist: 'CanCulture', year: '2025', banner: 'Personal / External Credit', role: 'Photographer / Writer', watchUrl: 'https://canculturemag.com/fashion/seven-otherworldly-looks-from-the-genesis-paradox-at-fashion-art-toronto-f-w-2025/', stillPreviewUrl: '', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'di5', title: 'Article — Backstage @ TOFW', category: 'Photography Series', clientOrArtist: 'CanCulture', year: '2025', banner: 'Personal / External Credit', role: 'Photographer / Writer', watchUrl: 'https://canculturemag.com/fashion/fashion-art-toronto-f-w-25-behind-the-scenes-lookbook/', stillPreviewUrl: '', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'di6', title: 'Reversible Beanie', category: 'Design / 3D / Apparel', clientOrArtist: 'Malwear', year: '2024', banner: 'Personal / External Credit', role: 'Creator / Designer', watchUrl: '', stillPreviewUrl: '', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'di7', title: 'Bystander', category: 'Narrative Short', clientOrArtist: 'Dir. Declan McKenna', year: '2023', banner: 'Pylon Production', role: 'Actor', watchUrl: '', stillPreviewUrl: '', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] }
+        ]
       }
     },
     daniel: {
@@ -308,6 +328,7 @@
       defaults: {
         headline: 'Film Producer & Brand Marketing Specialist',
         infoSubtitle: 'Film & Video Production | Marketing Management | Brand Strategy · Pylon Pictures',
+        bio: 'Oritsemisan Edema is a Toronto producer and filmmaker working where film and live experiences meet.\n\nAs a producer and director, he takes projects from pitch to premiere. He directed and co-produced The Negotiation Space, a docuseries on Black Christian creatives, building a creator interview series and a launch campaign that grew its audience before premiering at The Royal Theatre. He has also produced music videos and ads, keeping each project on budget.\n\nAs a Production Manager, Line Producer & 1st AD, he keeps shoots and sets coordinated and on schedule with clear call sheets, task assignments, and timelines.\n\nHis brand work turns ideas into live moments and the campaigns around them. He builds brand presentations and marketing briefs, coordinates timelines and promotional assets, and keeps every touchpoint on brand, from the sold-out 38Exhibit to 38Expressions and city-wide scavenger hunts.\n\nHe also sources funding through grants and sponsorship partners, securing the resources and crews each project needs.',
         primaryCraft: 'Film Producing, Marketing Strategist & Account Management',
         secondaryCraft: 'Experiential Marketing Producer, Campaign Management, Production Manager, Line Producer & Assistant Director',
         contactScopes: 'Short Films, Music Videos, Commercials, Docuseries, Documentaries, Brand Activations, Live Events, Exhibitions',
@@ -317,8 +338,22 @@
         personalSiteLabel: '38.',
         instagramUrl: 'https://www.instagram.com/misanedema_38/',
         videoChannelUrl: 'https://youtube.com/@thirty8_xyz',
+        imdbOrLetterboxdUrl: 'https://www.linkedin.com/in/oritsemisan-edema-4b01b7236',
+        otherLinks: 'https://www.behance.net/misanedema',
         reelUrl: '../assets/videos/misan-reel-loop.mp4',
-        heroPosterUrl: '../assets/images/misan/opening-poster.jpg'
+        heroPosterUrl: '../assets/images/misan/opening-poster.jpg',
+        projects: [
+          { id: 'mi1', title: '38Scavenger Hunt', category: 'Live Performance', clientOrArtist: '38.', year: '2023', banner: 'Pylon Production', role: 'Producer & Event Coordinator', watchUrl: 'https://www.youtube.com/watch?v=M8qcXyZkGtY', stillPreviewUrl: '../assets/images/misan/38-scavenger-hunt.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi2', title: 'Holy Vexation', category: 'Narrative Short', clientOrArtist: 'Dir. Declan McKenna', year: '2024', banner: 'Pylon Production', role: 'Writer & Creative Director', watchUrl: 'https://www.youtube.com/watch?v=aK497RxkBic', stillPreviewUrl: '../assets/images/misan/holy-vexation.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi3', title: 'The Link Up', category: 'Commercial / Spec', clientOrArtist: '38.', year: '2025', banner: 'Pylon Production', role: 'Producer & Director', watchUrl: 'https://www.youtube.com/watch?v=9_H9IR-DysM', stillPreviewUrl: '../assets/images/misan/the-link-up.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi4', title: '38Expressions AD', category: 'Commercial / Spec', clientOrArtist: '38.', year: '2025', banner: 'Pylon Production', role: 'Director', watchUrl: 'https://vimeo.com/1248872704', stillPreviewUrl: '../assets/images/misan/38-expressions-ad.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi5', title: 'The Hunt of the 38th Century', category: 'Live Performance', clientOrArtist: '38.', year: '2025', banner: 'Pylon Production', role: 'Event Coordinator', watchUrl: 'https://www.youtube.com/watch?v=3FWQUSXgMKw', stillPreviewUrl: '../assets/images/misan/hunt-of-the-38th-century.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi6', title: '38Fundraiser AD', category: 'Commercial / Spec', clientOrArtist: '38. · Co-Dir. Aneesa Shariff', year: '2026', banner: 'Pylon Production', role: 'Co-Director', watchUrl: 'https://vimeo.com/1248872705', stillPreviewUrl: '../assets/images/misan/38-fundraiser-ad.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi7', title: 'The Negotiation Space', category: 'Documentary', clientOrArtist: '', year: '2026', banner: 'Pylon Production', role: 'Director & Co-Producer', watchUrl: 'https://www.youtube.com/watch?v=GvY5eMq-Bqk', stillPreviewUrl: '../assets/images/misan/the-negotiation-space.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi8', title: 'Beer League', category: 'Music Video', clientOrArtist: 'Lady Marge · Dir. Declan McKenna', year: '2026', banner: 'Pylon Production', role: 'Co-Producer', watchUrl: 'https://www.youtube.com/watch?v=zOgTcW_rOoQ', stillPreviewUrl: '../assets/images/jackson/beer-league.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi9', title: '38Exhibit:Unmuted AD', category: 'Commercial / Spec', clientOrArtist: '38. · Dir. Aneesa Shariff', year: '2026', banner: 'Pylon Production', role: 'Producer', watchUrl: 'https://vimeo.com/1248872706', stillPreviewUrl: '../assets/images/misan/38-exhibit-unmuted.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'mi10', title: 'Care402 AD', category: 'Commercial / Spec', clientOrArtist: 'Care402 · Dir. Declan McKenna', year: '2026', banner: 'Pylon Production', role: 'Producer', watchUrl: 'https://vimeo.com/1250466920', stillPreviewUrl: '../assets/images/misan/care402-ad.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] }
+        ]
       }
     },
     justin: {
@@ -327,13 +362,24 @@
       email: 'justin@pylonpictures.com',
       hash: '2083729a61432c7217625646a9715ffae8a315452bca0a0ad545f6feb9f113ce',
       defaults: {
-        headline: 'Producer · Strategy & Grants',
-        infoSubtitle: 'Producer & Operations Strategy · Pylon Pictures',
+        headline: 'Director · Producer · Strategy & Grants',
+        infoSubtitle: 'Director, Producer & Operations Strategy · Pylon Pictures',
+        bio: 'Justin Tan is a Cambodian Canadian filmmaker born in Montreal. He graduated with a BFA from Toronto Metropolitan University\'s Film program as the recipient of the Harvey Hart Director Award and the Norman Jewison Filmmakers Award.\n\nHis thesis film, "Encore, encore…", represented his school for the MDFF Selects: Student Film Showcase. Currently, he is based in Toronto working on his next film.',
         primaryCraft: 'Line & Creative Producing, Budgeting & Production Strategy',
         secondaryCraft: 'Institutional & Arts Grant Research, Deliverables & Scheduling',
         contactScopes: 'Line Producing, Production Budgeting, Arts & Film Grants, Creative Producing',
         gear: '',
-        tags: ['Producer / EP']
+        tags: ['Producer / EP', 'Director', 'Writer'],
+        instagramUrl: 'https://www.instagram.com/justincoveytan/',
+        videoChannelUrl: 'https://vimeo.com/justinctan',
+        imdbOrLetterboxdUrl: 'https://www.linkedin.com/in/justin-tan-73515a207/',
+        heroPosterUrl: '../assets/images/justin/white-belt.jpg',
+        awardsAndPress: 'MDFF Selects: Student Film Showcase — Encore, encore…\nHarvey Hart Director Award (TMU)\nNorman Jewison Filmmakers Award (TMU)\nCinema Scope Feature',
+        projects: [
+          { id: 'proj_1796005016750_e57g', title: 'Encore, encore...', category: 'Narrative Short', clientOrArtist: 'MDFF Selects Showcase', year: '2026', banner: 'Pylon Production', role: 'Director, Producer, Writer', watchUrl: '', stillPreviewUrl: '', stillsDriveUrl: '', hoverTimecode: '', laurels: 'MDFF Selects Showcase', featured: true, gallery: [] },
+          { id: 'proj_1796005177649_49ew', title: 'Cerberus', category: 'Narrative Short', clientOrArtist: 'Dir. Johnny Tsatsos', year: '2025', banner: 'Pylon Production', role: 'Producer', watchUrl: 'https://mukpost.com/portfolio-assets/videos/cerberus-1080p.mp4', stillPreviewUrl: '../assets/images/jackson/cerberus.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'proj_1796005192558_tf8v', title: 'White Belt', category: 'Narrative Short', clientOrArtist: '', year: '2023', banner: 'Pylon Production', role: 'Director, Producer, Editor', watchUrl: 'https://vimeo.com/832080435', stillPreviewUrl: '../assets/images/justin/white-belt.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] }
+        ]
       }
     }
   };
@@ -753,8 +799,8 @@
       personalSiteLabel: d.personalSiteLabel || '',
       instagramUrl: d.instagramUrl || '',
       videoChannelUrl: d.videoChannelUrl || '',
-      imdbOrLetterboxdUrl: '',
-      otherLinks: '',
+      imdbOrLetterboxdUrl: d.imdbOrLetterboxdUrl || '',
+      otherLinks: d.otherLinks || '',
       contactPref: 'direct',
       bookingNote: 'Commercial production, music videos, narrative projects, or direct craft inquiries. Sends directly from this page.',
       referenceLinks: '',
@@ -780,6 +826,10 @@
         Array.isArray(parsed.projects) &&
         parsed.projects.some((p) => p && p.title && p.title.trim());
 
+      const baseProjById = new Map(base.projects.filter(Boolean).map((bp) => [bp.id, bp]));
+      const normTitle = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+      const baseProjByTitle = new Map(base.projects.filter(Boolean).map((bp) => [normTitle(bp.title), bp]));
+
       const merged = {
         ...base,
         ...parsed,
@@ -788,11 +838,16 @@
           ...(parsed.enabledInfoCols || {})
         },
         projects: hasFilledProjects
-          ? parsed.projects.map((p) => ({
-              stillPreviewUrl: '',
-              ...p,
-              gallery: Array.isArray(p.gallery) ? [...p.gallery] : []
-            }))
+          ? parsed.projects.map((p) => {
+              const bp = baseProjById.get(p.id) || baseProjByTitle.get(normTitle(p.title));
+              return {
+                stillPreviewUrl: '',
+                ...p,
+                stillPreviewUrl: (p.stillPreviewUrl && String(p.stillPreviewUrl).trim()) || (bp && bp.stillPreviewUrl) || '',
+                watchUrl: (p.watchUrl && String(p.watchUrl).trim()) || (bp && bp.watchUrl) || '',
+                gallery: Array.isArray(p.gallery) && p.gallery.length ? [...p.gallery] : (bp && Array.isArray(bp.gallery) ? [...bp.gallery] : [])
+              };
+            })
           : base.projects.map((p) => ({
               ...p,
               gallery: Array.isArray(p.gallery) ? [...p.gallery] : []
@@ -810,7 +865,7 @@
       }
 
       // Backfill live defaults if an older blank draft had empty strings
-      ['bio', 'infoSubtitle', 'reelUrl', 'heroPosterUrl', 'awardsAndPress', 'personalSiteUrl', 'personalSiteLabel', 'instagramUrl', 'videoChannelUrl', 'otherLinks', 'gear'].forEach((k) => {
+      ['bio', 'infoSubtitle', 'reelUrl', 'heroPosterUrl', 'awardsAndPress', 'personalSiteUrl', 'personalSiteLabel', 'instagramUrl', 'videoChannelUrl', 'imdbOrLetterboxdUrl', 'otherLinks', 'gear'].forEach((k) => {
         if ((!merged[k] || !String(merged[k]).trim()) && base[k]) {
           merged[k] = base[k];
         }
