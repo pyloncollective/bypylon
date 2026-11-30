@@ -27,6 +27,21 @@
   const site = document.getElementById('site');
   const library = document.getElementById('logoLibrary').content;
   const replayBtn = document.getElementById('replayBtn');
+  const navHeader = document.querySelector('.nav');
+  const heroSection = document.getElementById('top');
+
+  function syncNavVisibility() {
+    if (!navHeader || !heroSection) return;
+    if (document.body.classList.contains('is-loading')) {
+      navHeader.classList.remove('is-visible');
+      return;
+    }
+    const pastReel = heroSection.getBoundingClientRect().bottom <= 8;
+    navHeader.classList.toggle('is-visible', pastReel);
+  }
+
+  window.addEventListener('scroll', syncNavVisibility, { passive: true });
+  window.addEventListener('resize', syncNavVisibility, { passive: true });
   const heroVideo = document.getElementById('heroVideo');
   const mobileReelMq = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
 
@@ -99,6 +114,7 @@
     site.classList.remove('is-in');
     document.body.classList.add('is-loading');
     window.scrollTo(0, 0);
+    syncNavVisibility();
   }
 
   async function play() {
@@ -137,7 +153,11 @@
     startHeroReel(true);
     intro.classList.add('is-done');
     document.body.classList.remove('is-loading');
-    requestAnimationFrame(() => site.classList.add('is-in'));
+    syncNavVisibility();
+    requestAnimationFrame(() => {
+      site.classList.add('is-in');
+      syncNavVisibility();
+    });
   }
 
   function skip() {
@@ -149,6 +169,8 @@
     // honour #section deep links (body was overflow:hidden during load)
     const target = location.hash && document.querySelector(location.hash);
     if (target) target.scrollIntoView();
+    syncNavVisibility();
+    requestAnimationFrame(syncNavVisibility);
   }
 
   const params = new URLSearchParams(location.search);
