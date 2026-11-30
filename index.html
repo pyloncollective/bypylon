@@ -142,12 +142,18 @@
     <section class="hero" id="top">
       <h1 class="sr-only">Pylon</h1>
 
-      <!-- Looping hero showreel: full-bleed, sits behind the knockout band -->
+      <!-- Looping hero showreel: vertical 9:16 on mobile portrait, horizontal 16:9 on desktop -->
       <video class="hero-video" id="heroVideo"
-             src="assets/videos/pylon-hero-reel.mp4"
+             data-desktop-src="assets/videos/pylon-hero-reel.mp4"
+             data-mobile-src="assets/videos/pylon-hero-reel-mobile.mp4"
+             data-desktop-poster="assets/images/pylon-hero-reel-poster.jpg"
+             data-mobile-poster="assets/images/pylon-hero-reel-mobile-poster.jpg"
              poster="assets/images/pylon-hero-reel-poster.jpg"
              autoplay muted loop playsinline preload="auto"
-             aria-hidden="true"></video>
+             aria-hidden="true">
+        <source src="assets/videos/pylon-hero-reel-mobile.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
+        <source src="assets/videos/pylon-hero-reel.mp4" type="video/mp4">
+      </video>
 
       <!-- Paper strip behind nav -->
       <div class="hero-navstrip"></div>

@@ -28,9 +28,47 @@
   const library = document.getElementById('logoLibrary').content;
   const replayBtn = document.getElementById('replayBtn');
   const heroVideo = document.getElementById('heroVideo');
+  const mobileReelMq = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
+
+  function syncHeroReelVariant(forceReloadOnSwap = false) {
+    if (!heroVideo) return;
+    const isMobile = mobileReelMq.matches;
+    const wantPoster = isMobile
+      ? heroVideo.dataset.mobilePoster
+      : heroVideo.dataset.desktopPoster;
+    const wantSrc = isMobile
+      ? heroVideo.dataset.mobileSrc
+      : heroVideo.dataset.desktopSrc;
+
+    if (wantPoster && heroVideo.getAttribute('poster') !== wantPoster) {
+      heroVideo.setAttribute('poster', wantPoster);
+    }
+    if (forceReloadOnSwap && wantSrc) {
+      const cur = heroVideo.currentSrc || heroVideo.getAttribute('src') || '';
+      if (!cur.endsWith(wantSrc)) {
+        const savedTime = heroVideo.currentTime || 0;
+        heroVideo.src = wantSrc;
+        heroVideo.load();
+        heroVideo.addEventListener('loadedmetadata', () => {
+          try {
+            if (savedTime > 0 && savedTime < heroVideo.duration) {
+              heroVideo.currentTime = savedTime;
+            }
+          } catch (_) {}
+          startHeroReel(false);
+        }, { once: true });
+      }
+    }
+  }
+
+  syncHeroReelVariant(false);
+  if (typeof mobileReelMq.addEventListener === 'function') {
+    mobileReelMq.addEventListener('change', () => syncHeroReelVariant(true));
+  }
 
   function startHeroReel(fromTop = false) {
     if (!heroVideo || typeof heroVideo.play !== 'function') return;
+    syncHeroReelVariant(false);
     heroVideo.muted = true;
     heroVideo.defaultMuted = true;
     heroVideo.playsInline = true;
