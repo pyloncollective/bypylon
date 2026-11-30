@@ -27,6 +27,19 @@
   const site = document.getElementById('site');
   const library = document.getElementById('logoLibrary').content;
   const replayBtn = document.getElementById('replayBtn');
+  const heroVideo = document.getElementById('heroVideo');
+
+  function startHeroReel(fromTop = false) {
+    if (!heroVideo || typeof heroVideo.play !== 'function') return;
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.playsInline = true;
+    if (fromTop) {
+      try { heroVideo.currentTime = 0; } catch (_) {}
+    }
+    const p = heroVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
 
   // Order = order in <template>. First = original, last = .is-final.
   const logos = Array.from(library.querySelectorAll('.logo'));
@@ -82,7 +95,8 @@
     curtain.classList.add('is-up');
     await wait(TIMING.curtain + TIMING.blackHold); if (!alive()) return;
 
-    // 6. Reveal site
+    // 6. Reveal site & start hero reel cleanly from frame 0
+    startHeroReel(true);
     intro.classList.add('is-done');
     document.body.classList.remove('is-loading');
     requestAnimationFrame(() => site.classList.add('is-in'));
@@ -90,6 +104,7 @@
 
   function skip() {
     runId++;
+    startHeroReel(false);
     intro.classList.add('is-done');
     document.body.classList.remove('is-loading');
     site.classList.add('is-in');
