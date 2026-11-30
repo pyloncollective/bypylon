@@ -815,20 +815,25 @@
     } catch (_) {}
   }
 
+  function isIndexedDbCachedMediaKey(raw) {
+    const clean = String(raw || '').trim();
+    return clean.startsWith('idb://') || clean.includes('drive.google.com/uc?id=pm_');
+  }
+
   async function hydrateMediaCacheForState(s) {
     if (!s) return false;
     const keys = new Set();
-    if (s.heroPosterUrl && String(s.heroPosterUrl).startsWith('idb://')) keys.add(s.heroPosterUrl);
+    if (isIndexedDbCachedMediaKey(s.heroPosterUrl)) keys.add(s.heroPosterUrl);
     (s.projects || []).forEach((p) => {
-      if (p && p.stillPreviewUrl && String(p.stillPreviewUrl).startsWith('idb://')) keys.add(p.stillPreviewUrl);
+      if (p && isIndexedDbCachedMediaKey(p.stillPreviewUrl)) keys.add(p.stillPreviewUrl);
       if (p && Array.isArray(p.gallery)) {
         p.gallery.forEach((g) => {
-          if (g && String(g).startsWith('idb://')) keys.add(g);
+          if (isIndexedDbCachedMediaKey(g)) keys.add(g);
         });
       }
     });
     (s.sponsors || []).forEach((sp) => {
-      if (sp && sp.logoUrl && String(sp.logoUrl).startsWith('idb://')) keys.add(sp.logoUrl);
+      if (sp && isIndexedDbCachedMediaKey(sp.logoUrl)) keys.add(sp.logoUrl);
     });
     if (!keys.size) return false;
     let loadedAny = false;
@@ -1187,39 +1192,21 @@
 
   async function syncPendingLocalMedia(memberKey) {
     if (!state || activeMemberKey !== memberKey) return;
-    let uploadedAny = false;
-    const tryPromote = async (ref, slotKey, label, setUrl) => {
-      if (!ref || !String(ref).startsWith('idb://')) return;
-      const dataUrl = mediaCache.get(ref);
-      if (!dataUrl) return;
-      mediaSyncStatus.set(ref, 'syncing');
-      const res = await uploadMediaToCloud({ memberKey, slotKey, label, dataUrl });
-      if (res && res.imageUrl) {
-        mediaCache.set(res.imageUrl, dataUrl);
-        mediaSyncStatus.set(res.imageUrl, 'synced');
-        mediaSyncStatus.delete(ref);
-        setUrl(res.imageUrl);
-        deleteMediaAsset(ref);
-        uploadedAny = true;
-      } else {
-        mediaSyncStatus.set(ref, 'local');
-      }
-    };
-
+    const tasks = [];
     if (state.heroPosterUrl && String(state.heroPosterUrl).startsWith('idb://')) {
-      await tryPromote(state.heroPosterUrl, 'hero', 'Opening Poster', (u) => { state.heroPosterUrl = u; });
+      tasks.push({ getRef: () => state.heroPosterUrl, slotKey: 'hero', label: 'Opening Poster', setUrl: (u) => { state.heroPosterUrl = u; } });
     }
     if (Array.isArray(state.projects)) {
       for (let i = 0; i < state.projects.length; i++) {
         const p = state.projects[i];
         if (p && p.stillPreviewUrl && String(p.stillPreviewUrl).startsWith('idb://')) {
-          await tryPromote(p.stillPreviewUrl, `proj_${p.id || i}`, p.title || `Project ${i + 1}`, (u) => { p.stillPreviewUrl = u; });
+          tasks.push({ getRef: () => state.projects[i]?.stillPreviewUrl, slotKey: `proj_${p.id || i}`, label: p.title || `Project ${i + 1}`, setUrl: (u) => { if (state.projects[i]) state.projects[i].stillPreviewUrl = u; } });
         }
         if (p && Array.isArray(p.gallery)) {
           for (let gIdx = 0; gIdx < p.gallery.length; gIdx++) {
             const gRef = p.gallery[gIdx];
             if (gRef && String(gRef).startsWith('idb://')) {
-              await tryPromote(gRef, `gal_${p.id || i}_${gIdx}`, `${p.title || 'Series'} #${gIdx + 1}`, (u) => { p.gallery[gIdx] = u; });
+              tasks.push({ getRef: () => state.projects[i]?.gallery?.[gIdx], slotKey: `gal_${p.id || i}_${gIdx}`, label: `${p.title || 'Series'} #${gIdx + 1}`, setUrl: (u) => { if (state.projects[i]?.gallery) state.projects[i].gallery[gIdx] = u; } });
             }
           }
         }
@@ -1229,17 +1216,48 @@
       for (let i = 0; i < state.sponsors.length; i++) {
         const sp = state.sponsors[i];
         if (sp && sp.logoUrl && String(sp.logoUrl).startsWith('idb://')) {
-          await tryPromote(sp.logoUrl, `sponsor_${sp.id || i}`, sp.name || `Sponsor ${i + 1}`, (u) => { sp.logoUrl = u; });
+          tasks.push({ getRef: () => state.sponsors[i]?.logoUrl, slotKey: `sponsor_${sp.id || i}`, label: sp.name || `Sponsor ${i + 1}`, setUrl: (u) => { if (state.sponsors[i]) state.sponsors[i].logoUrl = u; } });
         }
       }
     }
 
-    if (uploadedAny && activeMemberKey === memberKey) {
+    if (!tasks.length) return;
+    let uploadedCount = 0;
+    const total = tasks.length;
+    showToast(`Uploading ${total} local still${total === 1 ? '' : 's'} to Pylon Cloud...`);
+
+    for (let idx = 0; idx < total; idx++) {
+      if (activeMemberKey !== memberKey || cloudMediaUnsupported) break;
+      const t = tasks[idx];
+      const ref = t.getRef();
+      if (!ref || !String(ref).startsWith('idb://')) continue;
+      const dataUrl = mediaCache.get(ref);
+      if (!dataUrl) continue;
+      mediaSyncStatus.set(ref, 'syncing');
+      setStatus(`Uploading stills (${idx + 1}/${total})...`, true);
+      const res = await uploadMediaToCloud({ memberKey, slotKey: t.slotKey, label: t.label, dataUrl });
+      if (res && res.imageUrl) {
+        await saveMediaAsset(res.imageUrl, dataUrl);
+        mediaSyncStatus.set(res.imageUrl, 'synced');
+        mediaSyncStatus.delete(ref);
+        t.setUrl(res.imageUrl);
+        deleteMediaAsset(ref);
+        uploadedCount++;
+        if (uploadedCount % 8 === 0) {
+          saveLocalState();
+          syncToCloud(false);
+        }
+      } else {
+        mediaSyncStatus.set(ref, 'local');
+      }
+    }
+
+    if (uploadedCount > 0 && activeMemberKey === memberKey) {
       saveLocalState();
       renderCurrentStep();
       renderLivePreview();
-      syncToCloud(false);
-      showToast('Synced local stills to Google Drive');
+      await syncToCloud(false);
+      showToast(`Synced ${uploadedCount} still${uploadedCount === 1 ? '' : 's'} to Pylon Cloud`);
     }
   }
 
@@ -2227,7 +2245,7 @@
 
       if (activeMemberKey !== memberKey || getRef() !== idbKey) return;
       if (res && res.imageUrl) {
-        mediaCache.set(res.imageUrl, dataUrl);
+        await saveMediaAsset(res.imageUrl, dataUrl);
         mediaSyncStatus.set(res.imageUrl, 'synced');
         mediaSyncStatus.delete(idbKey);
         setRef(res.imageUrl);
@@ -2235,7 +2253,7 @@
         saveLocalState();
         onUpdate();
         syncToCloud(false);
-        showToast(`${toastLabel} synced to Google Drive`);
+        showToast(`${toastLabel} synced to Pylon Cloud`);
       } else {
         mediaSyncStatus.set(idbKey, 'local');
         onUpdate();
@@ -3573,16 +3591,24 @@
     grid.classList.toggle('with-preview', !hiding);
   });
 
-  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+  document.getElementById('exportJsonBtn').addEventListener('click', async () => {
     saveLocalState();
-    logCrewActivity('export_json', `Downloaded ${CREW[activeMemberKey].slug}.json`);
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    await hydrateMediaCacheForState(state);
+    const embeddedMedia = {};
+    for (const [k, v] of mediaCache.entries()) {
+      if (k && v && String(v).startsWith('data:image/')) {
+        embeddedMedia[k] = v;
+      }
+    }
+    logCrewActivity('export_json', `Downloaded ${CREW[activeMemberKey].slug}.json (${Object.keys(embeddedMedia).length} media blobs)`);
+    const exportObj = { ...state, embeddedMedia };
+    const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `pylon-portfolio-${CREW[activeMemberKey].slug}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-    showToast('Downloaded JSON backup');
+    showToast('Downloaded full JSON + stills backup');
   });
 
   document.getElementById('logoutBtn').addEventListener('click', () => {
