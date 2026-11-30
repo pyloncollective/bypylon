@@ -8,6 +8,247 @@
   const DATA = window.PYLON_PORTFOLIO;
   if (!DATA) return;
 
+  const SLUG_TO_KEY = {
+    'jackson-mcmurdo': 'jackson',
+    'mason-cline': 'mason',
+    'dario-butera': 'dario',
+    'jessica-binns': 'jess',
+    'declan-mckenna': 'declan',
+    'maya-chariandy': 'maya',
+    'jordan-wong': 'jordan',
+    'dickson-ntiamoah': 'dickson',
+    'daniel-fusco': 'daniel',
+    'misan-edema': 'misan',
+    'justin-tan': 'justin'
+  };
+
+  function slugifyTitle(str) {
+    return String(str || 'project')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'project';
+  }
+
+  function parsePortalWatchUrl(raw = '') {
+    const clean = String(raw || '').trim();
+    if (!clean) return null;
+    const yt =
+      clean.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/) ||
+      (/^[A-Za-z0-9_-]{11}$/.test(clean) ? [null, clean] : null);
+    if (yt) return { youtube: yt[1] };
+    const vm = clean.match(/vimeo\.com\/(?:video\/)?(\d{6,12})/);
+    if (vm) return { vimeo: vm[1] };
+    const gd = clean.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{18,})/);
+    if (gd) return { driveId: gd[1] };
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(clean) || clean.startsWith('../')) return { videoUrl: clean };
+    if (/instagram\.com\//i.test(clean)) return { instagramUrl: clean };
+    if (/^https?:\/\//i.test(clean)) return { externalUrl: clean };
+    return null;
+  }
+
+  function mergePortalDraftIntoData(draft, mediaLookup = new Map()) {
+    if (!draft || typeof draft !== 'object') return false;
+    const resolveImg = (u, fallback = '') => {
+      const s = String(u || '').trim();
+      if (!s) return fallback;
+      if (mediaLookup.has(s)) return mediaLookup.get(s);
+      if (s.startsWith('idb://') || s.includes('drive.google.com/uc?id=pm_')) return fallback;
+      return s;
+    };
+
+    if (draft.displayName && draft.displayName.trim()) DATA.name = draft.displayName.trim();
+    if (draft.headline && draft.headline.trim()) DATA.roleLine = draft.headline.trim();
+    if (draft.basedIn && draft.basedIn.trim()) DATA.location = draft.basedIn.trim();
+    if (draft.contactScopes && String(draft.contactScopes).trim()) {
+      DATA.contactScopes = String(draft.contactScopes).split(',').map((x) => x.trim()).filter(Boolean);
+    }
+    if (DATA.landing && draft.heroPosterUrl) {
+      DATA.landing.still = resolveImg(draft.heroPosterUrl, DATA.landing.still);
+    }
+    if (DATA.info) {
+      if (draft.infoSubtitle && draft.infoSubtitle.trim()) DATA.info.subtitle = draft.infoSubtitle.trim();
+      if (draft.bio && draft.bio.trim()) {
+        DATA.info.paragraphs = draft.bio
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
+      }
+    }
+
+    const staticBySlug = new Map((DATA.projects || []).map((sp) => [sp.slug, sp]));
+    const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const staticByTitle = new Map((DATA.projects || []).map((sp) => [norm(sp.title), sp]));
+
+    if (Array.isArray(draft.projects)) {
+      const activeRows = draft.projects.filter((p) => p && p.featured !== false && p.title && p.title.trim());
+      if (activeRows.length) {
+        DATA.projects = activeRows.map((p) => {
+          const slug = slugifyTitle(p.title);
+          const base = staticBySlug.get(slug) || staticByTitle.get(norm(p.title)) || {};
+          const kindParts = [p.category, p.clientOrArtist && p.clientOrArtist.trim()].filter(Boolean);
+          const entry = {
+            ...base,
+            slug: base.slug || slug,
+            title: p.title.trim(),
+            kind: kindParts.join(' · ') || base.kind || 'Film',
+            roles: (p.role && p.role.trim()) || base.roles || DATA.roleLine,
+            year: (p.year && p.year.trim()) || base.year || '2026',
+            still: resolveImg(p.stillPreviewUrl, base.still || ''),
+            focus: base.focus !== undefined ? base.focus : 0.44,
+            shade: base.shade || [0.54, 0.66]
+          };
+
+          const galRaw = Array.isArray(p.gallery) ? p.gallery : [];
+          if (galRaw.length) {
+            const baseGal = Array.isArray(base.gallery) ? base.gallery : [];
+            const resolvedGal = galRaw
+              .map((g, gi) => resolveImg(g, baseGal[gi] || ''))
+              .filter(Boolean);
+            if (resolvedGal.length) {
+              entry.gallery = resolvedGal;
+              delete entry.youtube;
+              delete entry.vimeo;
+              delete entry.driveId;
+              delete entry.videoUrl;
+            }
+          } else {
+            const watchParsed = parsePortalWatchUrl(p.watchUrl);
+            if (watchParsed) {
+              delete entry.youtube;
+              delete entry.vimeo;
+              delete entry.driveId;
+              delete entry.videoUrl;
+              delete entry.instagramUrl;
+              delete entry.externalUrl;
+              Object.assign(entry, watchParsed);
+            }
+          }
+          return entry;
+        });
+      }
+    }
+    return true;
+  }
+
+  function readLocalMediaMap(draft) {
+    return new Promise((resolve) => {
+      const map = new Map();
+      if (!draft || typeof indexedDB === 'undefined') return resolve(map);
+      const keys = new Set();
+      const checkKey = (v) => {
+        const s = String(v || '').trim();
+        if (s.startsWith('idb://') || s.includes('drive.google.com/uc?id=pm_')) keys.add(s);
+      };
+      checkKey(draft.heroPosterUrl);
+      (draft.projects || []).forEach((p) => {
+        if (!p) return;
+        checkKey(p.stillPreviewUrl);
+        (p.gallery || []).forEach(checkKey);
+      });
+      if (!keys.size) return resolve(map);
+      try {
+        const req = indexedDB.open('pylon_portal_media_v1', 1);
+        req.onerror = () => resolve(map);
+        req.onsuccess = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('images')) return resolve(map);
+          let pending = keys.size;
+          keys.forEach((k) => {
+            try {
+              const tx = db.transaction('images', 'readonly');
+              const g = tx.objectStore('images').get(k);
+              g.onsuccess = () => {
+                if (g.result) map.set(k, g.result);
+                if (--pending === 0) resolve(map);
+              };
+              g.onerror = () => {
+                if (--pending === 0) resolve(map);
+              };
+            } catch (_) {
+              if (--pending === 0) resolve(map);
+            }
+          });
+        };
+      } catch (_) {
+        resolve(map);
+      }
+    });
+  }
+
+  async function fetchCloudMediaMap(draft, existingMap = new Map()) {
+    const endpoint = window.PYLON_ANALYTICS_CONFIG && window.PYLON_ANALYTICS_CONFIG.CLOUD_ENDPOINT;
+    if (!endpoint || !draft) return existingMap;
+    const pmUrls = new Set();
+    const collect = (v) => {
+      const s = String(v || '').trim();
+      if (s.includes('drive.google.com/uc?id=pm_') && !existingMap.has(s)) pmUrls.add(s);
+    };
+    collect(draft.heroPosterUrl);
+    (draft.projects || []).forEach((p) => {
+      if (!p) return;
+      collect(p.stillPreviewUrl);
+      (p.gallery || []).forEach(collect);
+    });
+    if (!pmUrls.size) return existingMap;
+    await Promise.all(
+      Array.from(pmUrls).map(async (u) => {
+        const m = u.match(/[?&]id=(pm_[A-Za-z0-9_:-]+)/);
+        if (!m) return;
+        try {
+          const r = await fetch(`${endpoint}?action=media_blob&id=${encodeURIComponent(m[1])}`);
+          if (!r.ok) return;
+          const j = await r.json();
+          if (j && j.ok && j.dataUrl) existingMap.set(u, j.dataUrl);
+        } catch (_) {}
+      })
+    );
+    return existingMap;
+  }
+
+  async function bootWithOptionalLivePortalDraft() {
+    const memberKey = SLUG_TO_KEY[DATA.slug];
+    const isLiveParam = /[?&]live=1\b/.test(location.search);
+    let appliedLocal = false;
+    if (memberKey) {
+      try {
+        const raw = localStorage.getItem('pylon_portal_v1_' + memberKey);
+        if (raw) {
+          const localDraft = JSON.parse(raw);
+          const stamp = localDraft.publishedAt || (isLiveParam ? localDraft.updatedAt : '');
+          if (stamp && (!DATA.syncedAt || stamp > DATA.syncedAt)) {
+            const mediaMap = await readLocalMediaMap(localDraft);
+            mergePortalDraftIntoData(localDraft, mediaMap);
+            appliedLocal = true;
+          }
+        }
+      } catch (_) {}
+
+      // If opened with ?live=1 on another device (no local draft), hydrate directly from Cloud Sheet
+      if (!appliedLocal && isLiveParam) {
+        try {
+          const endpoint = window.PYLON_ANALYTICS_CONFIG && window.PYLON_ANALYTICS_CONFIG.CLOUD_ENDPOINT;
+          if (endpoint) {
+            const res = await fetch(`${endpoint}?username=${encodeURIComponent(memberKey)}`);
+            if (res.ok) {
+              const json = await res.json();
+              const cloudDraft = json && json.payload;
+              const cStamp = cloudDraft && (cloudDraft.publishedAt || cloudDraft.updatedAt);
+              if (cStamp && (!DATA.syncedAt || cStamp > DATA.syncedAt)) {
+                const mediaMap = await fetchCloudMediaMap(cloudDraft);
+                mergePortalDraftIntoData(cloudDraft, mediaMap);
+              }
+            }
+          }
+        } catch (_) {}
+      }
+    }
+    startPortfolioApp();
+  }
+
+  bootWithOptionalLivePortalDraft();
+
+  function startPortfolioApp() {
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (fine) document.documentElement.classList.add('fine');
@@ -906,5 +1147,6 @@
     });
   } else {
     projects.forEach((p) => { if (p.still) new Image().src = p.still; });
+  }
   }
 })();

@@ -73,6 +73,27 @@
       </div>
     </header>
 
+    <!-- 60s SYNC COUNTDOWN PILL LOADER & VIEW PORTFOLIO CONFIRMATION -->
+    <div class="sync-pill-wrap" id="syncPillWrap" hidden role="status" aria-live="polite">
+      <div class="sync-pill" id="syncPill" data-state="syncing">
+        <div class="sync-pill__main">
+          <span class="sync-pill__dot" aria-hidden="true"></span>
+          <div class="sync-pill__copy">
+            <div class="sync-pill__title mono" id="syncPillTitle">Publishing &amp; Syncing Portfolio...</div>
+            <div class="sync-pill__sub" id="syncPillSub">Uploading stills &amp; pushing changes live — keep this tab open</div>
+          </div>
+          <div class="sync-pill__right">
+            <span class="sync-pill__timer mono" id="syncPillTimer">60s</span>
+            <a class="btn btn-sm btn-primary sync-pill__cta" id="syncPillViewBtn" href="../roster/jackson-mcmurdo.html" target="_blank" rel="noopener" hidden>View Portfolio &rarr;</a>
+            <button type="button" class="sync-pill__close mono" id="syncPillCloseBtn" title="Dismiss" aria-label="Dismiss" hidden>&times;</button>
+          </div>
+        </div>
+        <div class="sync-pill__track" id="syncPillTrack">
+          <div class="sync-pill__bar" id="syncPillBar"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="workspace with-preview" id="workspaceGrid">
       <!-- LEFT STEP RAIL -->
       <aside class="rail">

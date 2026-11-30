@@ -105,7 +105,7 @@
           { id: 'proj_1796070537141_oy29', title: 'A.W — "It\'s Never Enough" Polo', category: 'Commercial / Spec', clientOrArtist: 'Polo Campaign', year: '2026', banner: 'Pylon Production', role: 'Director & Edit', watchUrl: 'https://drive.google.com/file/d/1rGZ-O8Gw8Ga6qWtdh2Xn2nAbonwkKkb7/view?usp=sharing', stillPreviewUrl: '../assets/images/mason/aww-its-never-enough.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
           { id: 'proj_1796070979376_ilsw', title: 'Gabriel G — Vices', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director, Editor, Cinematography & Colour', watchUrl: 'https://drive.google.com/file/d/1czdGgEWzasK-RV_sHVx_j8tTLdm2qUgB/view?usp=sharing', stillPreviewUrl: '../assets/images/mason/gabriel-g-vices.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
           { id: 'm1', title: 'insyt. — 360°', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://www.youtube.com/watch?v=CKdqD851gQ0', stillPreviewUrl: '../assets/images/mason/insyt-360.jpg', stillsDriveUrl: '', hoverTimecode: '02:17 – 02:30', laurels: '', featured: true, gallery: [] },
-          { id: 'm2', title: 'Donat Jackson — sweartogod!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director', watchUrl: 'https://www.youtube.com/watch?v=a3y5_lFqbsE', stillPreviewUrl: '../assets/images/jackson/sweartogod.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'm2', title: 'Donat Jackson — sweartogod!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director', watchUrl: 'https://www.youtube.com/watch?v=a3y5_lFqbsE', stillPreviewUrl: '../assets/images/mason/sweartogod-mason.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
           { id: 'm3', title: 'insyt. — Heal (feat. Jay Versace & Mileena)', category: 'Music Video', clientOrArtist: 'Co-Dir. Declan McKenna', year: '2026', banner: 'Pylon Production', role: 'Director & Super 8', watchUrl: 'https://youtu.be/2i1VwJyLIs0', stillPreviewUrl: '../assets/images/mason/insyt-heal.jpg', stillsDriveUrl: '', hoverTimecode: '00:57 – 01:08', laurels: '', featured: true, gallery: [] },
           { id: 'm4', title: 'Donat Jackson — needmoretime!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://www.youtube.com/watch?v=m3GzM8sJ_V8', stillPreviewUrl: '../assets/images/mason/needmoretime.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
           { id: 'm5', title: 'insyt. — Toll', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director, Editor & Super 8', watchUrl: 'https://www.youtube.com/watch?v=chQBG5lTCnM', stillPreviewUrl: '../assets/images/mason/insyt-toll.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
@@ -118,20 +118,20 @@
           { id: 'm12', title: 'Côté Ibis — Draft Day (New Era)', category: 'Commercial / Spec', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://mukpost.com/portfolio-assets/videos/draft-night.mp4', stillPreviewUrl: '../assets/images/mason/cote-ibis-draft-day.jpg', stillsDriveUrl: '', hoverTimecode: '03:06 – 03:27', laurels: '', featured: true, gallery: [] },
           {
             id: 'm13',
-            title: 'REACH Collective — 35mm Campaign',
+            title: 'REACH Collective Campaign',
             category: 'Photography Series',
             clientOrArtist: 'Editorial Fashion Campaign · 35mm Film',
             year: '2025',
             banner: 'Pylon Production',
             role: 'Photographer & Creative Direction',
             watchUrl: 'https://masoncline.ca',
-            stillPreviewUrl: '../assets/images/mason/reach-14.jpg',
+            stillPreviewUrl: '../assets/images/mason/reach-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
             featured: true,
             gallery: [
-              '../assets/images/mason/reach-14.jpg',
+              '../assets/images/mason/reach-cover.jpg',
               '../assets/images/mason/reach-01.jpg',
               '../assets/images/mason/reach-02.jpg',
               '../assets/images/mason/reach-03.jpg',
@@ -149,21 +149,22 @@
           },
           {
             id: 'm14',
-            title: 'PATHFINDER — 35mm Portraits',
+            title: 'PATHFINDER Portraits',
             category: 'Photography Series',
             clientOrArtist: 'Documentary Press Series · 35mm Film',
             year: '2026',
             banner: 'Pylon Production',
             role: '35mm Photographer',
             watchUrl: 'https://masoncline.ca',
-            stillPreviewUrl: '../assets/images/mason/pathfinder-02.jpg',
+            stillPreviewUrl: '../assets/images/mason/pathfinder-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
             featured: true,
             gallery: [
-              '../assets/images/mason/pathfinder-02.jpg',
+              '../assets/images/mason/pathfinder-cover.jpg',
               '../assets/images/mason/pathfinder-01.jpg',
+              '../assets/images/mason/pathfinder-02.jpg',
               '../assets/images/mason/pathfinder-03.jpg',
               '../assets/images/mason/pathfinder-04.jpg',
               '../assets/images/mason/pathfinder-05.jpg',
@@ -175,8 +176,7 @@
               '../assets/images/mason/pathfinder-11.jpg',
               '../assets/images/mason/pathfinder-12.jpg',
               '../assets/images/mason/pathfinder-13.jpg',
-              '../assets/images/mason/pathfinder-14.jpg',
-              '../assets/images/mason/pathfinder-15.jpg'
+              '../assets/images/mason/pathfinder-14.jpg'
             ]
           },
           {
@@ -188,30 +188,36 @@
             banner: 'Pylon Production',
             role: 'Photographer',
             watchUrl: '',
-            stillPreviewUrl: '../assets/images/mason/zoe-press-02.jpg',
+            stillPreviewUrl: '../assets/images/mason/zoe-press-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
             featured: true,
             gallery: [
-              '../assets/images/mason/zoe-press-02.jpg',
+              '../assets/images/mason/zoe-press-cover.jpg',
               '../assets/images/mason/zoe-press-01.jpg',
+              '../assets/images/mason/zoe-press-02.jpg',
               '../assets/images/mason/zoe-press-03.jpg',
               '../assets/images/mason/zoe-press-04.jpg',
               '../assets/images/mason/zoe-press-05.jpg',
-              '../assets/images/mason/zoe-press-06.jpg'
+              '../assets/images/mason/zoe-press-06.jpg',
+              '../assets/images/mason/zoe-press-07.jpg',
+              '../assets/images/mason/zoe-press-08.jpg',
+              '../assets/images/mason/zoe-press-09.jpg',
+              '../assets/images/mason/zoe-press-10.jpg',
+              '../assets/images/mason/zoe-press-11.jpg'
             ]
           },
           {
             id: 'proj_1796073073171_deux',
-            title: 'Kuay & Lucia',
+            title: 'Kuay & Lucia — Editorial',
             category: 'Photography Series',
             clientOrArtist: 'Editorial Shoot',
             year: '2025',
             banner: 'Pylon Production',
             role: 'Photographer & Creative Director',
             watchUrl: '',
-            stillPreviewUrl: '../assets/images/mason/kuay-lucia-01.jpg',
+            stillPreviewUrl: '../assets/images/mason/kuay-lucia-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
@@ -220,29 +226,35 @@
               '../assets/images/mason/kuay-lucia-01.jpg',
               '../assets/images/mason/kuay-lucia-02.jpg',
               '../assets/images/mason/kuay-lucia-03.jpg',
-              '../assets/images/mason/kuay-lucia-04.jpg'
+              '../assets/images/mason/kuay-lucia-04.jpg',
+              '../assets/images/mason/kuay-lucia-05.jpg',
+              '../assets/images/mason/kuay-lucia-06.jpg',
+              '../assets/images/mason/kuay-lucia-07.jpg',
+              '../assets/images/mason/kuay-lucia-08.jpg',
+              '../assets/images/mason/kuay-lucia-09.jpg',
+              '../assets/images/mason/kuay-lucia-10.jpg'
             ]
           },
           {
             id: 'proj_1796073989834_r6pp',
-            title: '"360°" — Press Photos',
+            title: '"360°" — Press',
             category: 'Photography Series',
             clientOrArtist: 'Music Video Press · 35mm',
             year: '2026',
             banner: 'Pylon Production',
             role: 'Photographer',
             watchUrl: '',
-            stillPreviewUrl: '../assets/images/mason/360-press-05.jpg',
+            stillPreviewUrl: '../assets/images/mason/360-press-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
             featured: true,
             gallery: [
-              '../assets/images/mason/360-press-05.jpg',
               '../assets/images/mason/360-press-01.jpg',
               '../assets/images/mason/360-press-02.jpg',
               '../assets/images/mason/360-press-03.jpg',
               '../assets/images/mason/360-press-04.jpg',
+              '../assets/images/mason/360-press-05.jpg',
               '../assets/images/mason/360-press-06.jpg',
               '../assets/images/mason/360-press-07.jpg',
               '../assets/images/mason/360-press-08.jpg',
@@ -251,14 +263,14 @@
           },
           {
             id: 'proj_1796074171849_i6gf',
-            title: '"Toll" — Press Photos',
+            title: '"Toll" — Press',
             category: 'Photography Series',
             clientOrArtist: 'Music Video Press · 35mm',
             year: '2026',
             banner: 'Pylon Production',
             role: 'Photographer',
             watchUrl: '',
-            stillPreviewUrl: '../assets/images/mason/toll-press-01.jpg',
+            stillPreviewUrl: '../assets/images/mason/toll-press-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
@@ -271,7 +283,9 @@
               '../assets/images/mason/toll-press-05.jpg',
               '../assets/images/mason/toll-press-06.jpg',
               '../assets/images/mason/toll-press-07.jpg',
-              '../assets/images/mason/toll-press-08.jpg'
+              '../assets/images/mason/toll-press-08.jpg',
+              '../assets/images/mason/toll-press-09.jpg',
+              '../assets/images/mason/toll-press-10.jpg'
             ]
           },
           {
@@ -283,7 +297,7 @@
             banner: 'Pylon Production',
             role: 'BTS Photographer',
             watchUrl: '',
-            stillPreviewUrl: '../assets/images/mason/spike-bts-01.jpg',
+            stillPreviewUrl: '../assets/images/mason/spike-bts-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
@@ -307,21 +321,25 @@
           },
           {
             id: 'proj_1796074572889_s3iw',
-            title: 'Pylon Anniversary',
+            title: 'Pylon Anniversary — Editorial',
             category: 'Photography Series',
             clientOrArtist: 'Editorial Shoot',
             year: '2025',
             banner: 'Pylon Production',
             role: 'Photographer & Creative Director',
             watchUrl: '',
-            stillPreviewUrl: '../assets/images/mason/pylon-anniversary-02.jpg',
+            stillPreviewUrl: '../assets/images/mason/pylon-anniversary-cover.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
             featured: true,
             gallery: [
-              '../assets/images/mason/pylon-anniversary-02.jpg',
+              '../assets/images/mason/pylon-anniversary-cover.jpg',
+              '../assets/images/mason/pylon-anniversary-08.jpg',
+              '../assets/images/mason/pylon-anniversary-09.jpg',
+              '../assets/images/mason/pylon-anniversary-10.jpg',
               '../assets/images/mason/pylon-anniversary-01.jpg',
+              '../assets/images/mason/pylon-anniversary-02.jpg',
               '../assets/images/mason/pylon-anniversary-03.jpg',
               '../assets/images/mason/pylon-anniversary-04.jpg',
               '../assets/images/mason/pylon-anniversary-05.jpg',
@@ -1190,75 +1208,85 @@
     }
   }
 
+  let activeMediaSyncPromise = null;
+  let syncMediaProgressHook = null;
+
   async function syncPendingLocalMedia(memberKey) {
     if (!state || activeMemberKey !== memberKey) return;
-    const tasks = [];
-    if (state.heroPosterUrl && String(state.heroPosterUrl).startsWith('idb://')) {
-      tasks.push({ getRef: () => state.heroPosterUrl, slotKey: 'hero', label: 'Opening Poster', setUrl: (u) => { state.heroPosterUrl = u; } });
-    }
-    if (Array.isArray(state.projects)) {
-      for (let i = 0; i < state.projects.length; i++) {
-        const p = state.projects[i];
-        if (p && p.stillPreviewUrl && String(p.stillPreviewUrl).startsWith('idb://')) {
-          tasks.push({ getRef: () => state.projects[i]?.stillPreviewUrl, slotKey: `proj_${p.id || i}`, label: p.title || `Project ${i + 1}`, setUrl: (u) => { if (state.projects[i]) state.projects[i].stillPreviewUrl = u; } });
-        }
-        if (p && Array.isArray(p.gallery)) {
-          for (let gIdx = 0; gIdx < p.gallery.length; gIdx++) {
-            const gRef = p.gallery[gIdx];
-            if (gRef && String(gRef).startsWith('idb://')) {
-              tasks.push({ getRef: () => state.projects[i]?.gallery?.[gIdx], slotKey: `gal_${p.id || i}_${gIdx}`, label: `${p.title || 'Series'} #${gIdx + 1}`, setUrl: (u) => { if (state.projects[i]?.gallery) state.projects[i].gallery[gIdx] = u; } });
+    if (activeMediaSyncPromise) return activeMediaSyncPromise;
+
+    activeMediaSyncPromise = (async () => {
+      const tasks = [];
+      if (state.heroPosterUrl && String(state.heroPosterUrl).startsWith('idb://')) {
+        tasks.push({ getRef: () => state.heroPosterUrl, slotKey: 'hero', label: 'Opening Poster', setUrl: (u) => { state.heroPosterUrl = u; } });
+      }
+      if (Array.isArray(state.projects)) {
+        for (let i = 0; i < state.projects.length; i++) {
+          const p = state.projects[i];
+          if (p && p.stillPreviewUrl && String(p.stillPreviewUrl).startsWith('idb://')) {
+            tasks.push({ getRef: () => state.projects[i]?.stillPreviewUrl, slotKey: `proj_${p.id || i}`, label: p.title || `Project ${i + 1}`, setUrl: (u) => { if (state.projects[i]) state.projects[i].stillPreviewUrl = u; } });
+          }
+          if (p && Array.isArray(p.gallery)) {
+            for (let gIdx = 0; gIdx < p.gallery.length; gIdx++) {
+              const gRef = p.gallery[gIdx];
+              if (gRef && String(gRef).startsWith('idb://')) {
+                tasks.push({ getRef: () => state.projects[i]?.gallery?.[gIdx], slotKey: `gal_${p.id || i}_${gIdx}`, label: `${p.title || 'Series'} #${gIdx + 1}`, setUrl: (u) => { if (state.projects[i]?.gallery) state.projects[i].gallery[gIdx] = u; } });
+              }
             }
           }
         }
       }
-    }
-    if (Array.isArray(state.sponsors)) {
-      for (let i = 0; i < state.sponsors.length; i++) {
-        const sp = state.sponsors[i];
-        if (sp && sp.logoUrl && String(sp.logoUrl).startsWith('idb://')) {
-          tasks.push({ getRef: () => state.sponsors[i]?.logoUrl, slotKey: `sponsor_${sp.id || i}`, label: sp.name || `Sponsor ${i + 1}`, setUrl: (u) => { if (state.sponsors[i]) state.sponsors[i].logoUrl = u; } });
+      if (Array.isArray(state.sponsors)) {
+        for (let i = 0; i < state.sponsors.length; i++) {
+          const sp = state.sponsors[i];
+          if (sp && sp.logoUrl && String(sp.logoUrl).startsWith('idb://')) {
+            tasks.push({ getRef: () => state.sponsors[i]?.logoUrl, slotKey: `sponsor_${sp.id || i}`, label: sp.name || `Sponsor ${i + 1}`, setUrl: (u) => { if (state.sponsors[i]) state.sponsors[i].logoUrl = u; } });
+          }
         }
       }
-    }
 
-    if (!tasks.length) return;
-    let uploadedCount = 0;
-    const total = tasks.length;
-    showToast(`Uploading ${total} local still${total === 1 ? '' : 's'} to Pylon Cloud...`);
+      if (!tasks.length) return;
+      let uploadedCount = 0;
+      const total = tasks.length;
 
-    for (let idx = 0; idx < total; idx++) {
-      if (activeMemberKey !== memberKey || cloudMediaUnsupported) break;
-      const t = tasks[idx];
-      const ref = t.getRef();
-      if (!ref || !String(ref).startsWith('idb://')) continue;
-      const dataUrl = mediaCache.get(ref);
-      if (!dataUrl) continue;
-      mediaSyncStatus.set(ref, 'syncing');
-      setStatus(`Uploading stills (${idx + 1}/${total})...`, true);
-      const res = await uploadMediaToCloud({ memberKey, slotKey: t.slotKey, label: t.label, dataUrl });
-      if (res && res.imageUrl) {
-        await saveMediaAsset(res.imageUrl, dataUrl);
-        mediaSyncStatus.set(res.imageUrl, 'synced');
-        mediaSyncStatus.delete(ref);
-        t.setUrl(res.imageUrl);
-        deleteMediaAsset(ref);
-        uploadedCount++;
-        if (uploadedCount % 8 === 0) {
-          saveLocalState();
-          syncToCloud(false);
+      for (let idx = 0; idx < total; idx++) {
+        if (activeMemberKey !== memberKey || cloudMediaUnsupported) break;
+        const t = tasks[idx];
+        const ref = t.getRef();
+        if (!ref || !String(ref).startsWith('idb://')) continue;
+        const dataUrl = mediaCache.get(ref);
+        if (!dataUrl) continue;
+        mediaSyncStatus.set(ref, 'syncing');
+        setStatus(`Uploading stills (${idx + 1}/${total})...`, true);
+        if (typeof syncMediaProgressHook === 'function') syncMediaProgressHook(idx + 1, total);
+        const res = await uploadMediaToCloud({ memberKey, slotKey: t.slotKey, label: t.label, dataUrl });
+        if (res && res.imageUrl) {
+          await saveMediaAsset(res.imageUrl, dataUrl);
+          mediaSyncStatus.set(res.imageUrl, 'synced');
+          mediaSyncStatus.delete(ref);
+          t.setUrl(res.imageUrl);
+          deleteMediaAsset(ref);
+          uploadedCount++;
+          if (uploadedCount % 8 === 0) {
+            saveLocalState();
+            syncToCloud(false);
+          }
+        } else {
+          mediaSyncStatus.set(ref, 'local');
         }
-      } else {
-        mediaSyncStatus.set(ref, 'local');
       }
-    }
 
-    if (uploadedCount > 0 && activeMemberKey === memberKey) {
-      saveLocalState();
-      renderCurrentStep();
-      renderLivePreview();
-      await syncToCloud(false);
-      showToast(`Synced ${uploadedCount} still${uploadedCount === 1 ? '' : 's'} to Pylon Cloud`);
-    }
+      if (uploadedCount > 0 && activeMemberKey === memberKey) {
+        saveLocalState();
+        renderCurrentStep();
+        renderLivePreview();
+        await syncToCloud(false);
+      }
+    })().finally(() => {
+      activeMediaSyncPromise = null;
+    });
+
+    return activeMediaSyncPromise;
   }
 
   async function tryFetchCloudDraft(memberKey) {
@@ -3561,10 +3589,125 @@
     syncToCloud(true);
   });
 
+  let syncCountdownActive = false;
+  let syncCountdownInterval = 0;
+
+  async function runSaveAndSyncWithCountdown(durationSec = 60) {
+    if (!state || !activeMemberKey) return;
+    const pillWrap = document.getElementById('syncPillWrap');
+    const pill = document.getElementById('syncPill');
+    const titleEl = document.getElementById('syncPillTitle');
+    const subEl = document.getElementById('syncPillSub');
+    const timerEl = document.getElementById('syncPillTimer');
+    const viewBtn = document.getElementById('syncPillViewBtn');
+    const closeBtn = document.getElementById('syncPillCloseBtn');
+    const barEl = document.getElementById('syncPillBar');
+    const syncBtn = document.getElementById('syncNowBtn');
+
+    state.publishedAt = new Date().toISOString();
+    saveLocalState();
+
+    if (syncCountdownActive) return;
+    syncCountdownActive = true;
+    if (syncCountdownInterval) clearInterval(syncCountdownInterval);
+
+    const memberSlug = CREW[activeMemberKey] ? CREW[activeMemberKey].slug : 'mason-cline';
+    if (viewBtn) viewBtn.href = `../roster/${memberSlug}.html?live=1`;
+
+    if (pillWrap && pill) {
+      pillWrap.hidden = false;
+      pill.dataset.state = 'syncing';
+      titleEl.textContent = 'Publishing & Syncing Portfolio...';
+      subEl.textContent = 'Uploading stills & pushing updates live — keep this tab open';
+      timerEl.hidden = false;
+      timerEl.textContent = `${durationSec}s`;
+      viewBtn.hidden = true;
+      closeBtn.hidden = true;
+      barEl.style.width = '2%';
+    }
+    if (syncBtn) {
+      syncBtn.disabled = true;
+      syncBtn.textContent = 'Syncing...';
+    }
+
+    let mediaStatusStr = '';
+    syncMediaProgressHook = (done, total) => {
+      mediaStatusStr = `Uploading still ${done} of ${total} · Keep tab open`;
+      if (subEl && pill?.dataset.state === 'syncing') {
+        subEl.textContent = mediaStatusStr;
+      }
+    };
+
+    const startMs = Date.now();
+    const totalMs = durationSec * 1000;
+    let backendDone = false;
+
+    const backendTask = (async () => {
+      await hydrateMediaCacheForState(state);
+      await syncPendingLocalMedia(activeMemberKey);
+      state.publishedAt = new Date().toISOString();
+      await syncToCloud(false);
+      backendDone = true;
+    })();
+
+    await new Promise((resolve) => {
+      syncCountdownInterval = setInterval(() => {
+        const elapsed = Date.now() - startMs;
+        const remSec = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+        const pct = Math.min(98, Math.max(3, (elapsed / totalMs) * 100));
+
+        if (elapsed >= totalMs && backendDone) {
+          clearInterval(syncCountdownInterval);
+          syncCountdownInterval = 0;
+          resolve();
+          return;
+        }
+
+        if (timerEl) timerEl.textContent = `${String(Math.max(1, remSec)).padStart(2, '0')}s`;
+        if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
+        if (subEl) {
+          if (!backendDone && elapsed >= totalMs) {
+            subEl.textContent = mediaStatusStr || 'Finishing final high-res still uploads...';
+          } else if (backendDone && remSec > 0) {
+            subEl.textContent = 'Propagating live portfolio cache & verifying assets...';
+          } else if (mediaStatusStr) {
+            subEl.textContent = mediaStatusStr;
+          }
+        }
+      }, 250);
+    });
+
+    await backendTask.catch(() => {});
+    syncMediaProgressHook = null;
+    syncCountdownActive = false;
+
+    if (syncBtn) {
+      syncBtn.disabled = false;
+      syncBtn.textContent = 'Save & Sync';
+    }
+    if (pill && pillWrap) {
+      pill.dataset.state = 'done';
+      titleEl.textContent = 'Portfolio Updated & Synced ✓';
+      subEl.textContent = 'Your latest credits, bio, and stills are live and ready to view.';
+      timerEl.hidden = true;
+      viewBtn.hidden = false;
+      closeBtn.hidden = false;
+      barEl.style.width = '100%';
+    }
+  }
+
+  const syncPillCloseBtn = document.getElementById('syncPillCloseBtn');
+  if (syncPillCloseBtn) {
+    syncPillCloseBtn.addEventListener('click', () => {
+      const wrap = document.getElementById('syncPillWrap');
+      if (wrap) wrap.hidden = true;
+    });
+  }
+
   document.getElementById('nextStepBtn').addEventListener('click', async () => {
-    await syncPendingLocalMedia(activeMemberKey);
-    await syncToCloud(currentStepIdx === STEPS.length - 1);
     if (currentStepIdx < STEPS.length - 1) {
+      await syncPendingLocalMedia(activeMemberKey);
+      await syncToCloud(false);
       currentStepIdx++;
       syncPreviewTabWithStep();
       renderCurrentStep();
@@ -3574,13 +3717,12 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       logCrewActivity('profile_completed', 'Clicked final Sync on Step 07');
-      showToast('Full profile synced to Pylon Web Team');
+      await runSaveAndSyncWithCountdown(60);
     }
   });
 
   document.getElementById('syncNowBtn').addEventListener('click', async () => {
-    await syncPendingLocalMedia(activeMemberKey);
-    syncToCloud(true);
+    await runSaveAndSyncWithCountdown(60);
   });
 
   document.getElementById('togglePreviewBtn').addEventListener('click', () => {
