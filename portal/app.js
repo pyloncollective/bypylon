@@ -477,6 +477,7 @@
   const mediaCache = new Map(); // key ("idb://..." or Drive URL) -> dataUrl
   const mediaSyncStatus = new Map(); // ref -> 'syncing' | 'synced' | 'local'
   let mediaUploadQueue = Promise.resolve();
+  let cloudMediaUnsupported = false;
 
   function isCloudMediaUrl(raw) {
     const clean = String(raw || '').trim();
@@ -505,8 +506,18 @@
 
   async function uploadMediaToCloud({ memberKey, slotKey, label, fileName, dataUrl }) {
     const endpoint = getCloudEndpoint();
-    if (!endpoint) return null;
+    if (!endpoint || cloudMediaUnsupported) return null;
     const run = async () => {
+      if (cloudMediaUnsupported) return null;
+      const includeDraft = state && activeMemberKey === memberKey;
+      const fallbackBody = includeDraft
+        ? {
+            fullName: CREW[memberKey] ? CREW[memberKey].name : memberKey,
+            stepsCompleted: `${countCompletedSteps(state)}/${STEPS.length}`,
+            readinessPct: computeReadinessPct(state),
+            payload: buildCloudPayload(state)
+          }
+        : {};
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -516,12 +527,17 @@
           slotKey,
           label: label || slotKey,
           fileName: fileName || `${memberKey}-${slotKey}.jpg`,
-          dataUrl
+          dataUrl,
+          ...fallbackBody
         })
       });
       if (!res.ok) return null;
       const json = await res.json().catch(() => null);
       if (json && json.ok && json.imageUrl) return json;
+      if (json && json.ok && !json.imageUrl && !json.error) {
+        // Legacy Apps Script deployment lacks `upload_media` handler — stop queuing base64 uploads and keep cloud draft intact
+        cloudMediaUnsupported = true;
+      }
       return null;
     };
     const next = mediaUploadQueue.then(run, run);
@@ -1035,8 +1051,8 @@
       const res = await fetch(`${endpoint}?username=${encodeURIComponent(memberKey)}`);
       if (!res.ok) return;
       const json = await res.json();
+      const local = loadLocalState(memberKey);
       if (json && json.payload && json.payload.updatedAt) {
-        const local = loadLocalState(memberKey);
         if (!local.updatedAt || json.payload.updatedAt > local.updatedAt) {
           localStorage.setItem(STORAGE_PREFIX + memberKey, JSON.stringify(json.payload));
           if (activeMemberKey === memberKey) {
@@ -1046,7 +1062,12 @@
             renderLivePreview();
             setStatus('Loaded latest cloud draft', false);
           }
+        } else if (local.updatedAt > json.payload.updatedAt && activeMemberKey === memberKey) {
+          syncToCloud(false);
         }
+      } else if (local && local.updatedAt && activeMemberKey === memberKey) {
+        // Cloud row is blank/reset while member has a saved local draft — self-heal Sheet1 automatically
+        syncToCloud(false);
       }
     } catch (_) {}
   }
@@ -2014,6 +2035,7 @@
       } else {
         mediaSyncStatus.set(idbKey, 'local');
         onUpdate();
+        syncToCloud(false);
         showToast(`${toastLabel} saved locally (Drive sync pending)`);
       }
     } catch (_) {
