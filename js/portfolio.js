@@ -376,8 +376,14 @@
     if (i < 0) return;
 
     const proj = projects[i];
+    if (rows[i]) {
+      rows[i].scrollIntoView({ block: 'nearest' });
+    }
     if (wasOff) cueEl.classList.add('is-instant');
     cueEl.style.setProperty('--i', String(i));
+    if (rows[i] && listEl) {
+      cueEl.style.setProperty('--cue-y', `${rows[i].offsetTop - listEl.scrollTop}px`);
+    }
     if (wasOff) {
       void cueEl.offsetHeight;
       cueEl.classList.remove('is-instant');
@@ -497,6 +503,13 @@
 
   listEl.addEventListener('pointerenter', () => { state.overList = true; });
   listEl.addEventListener('pointerleave', () => { state.overList = false; });
+  listEl.addEventListener('scroll', () => {
+    if (state.index >= 0 && rows[state.index]) {
+      cueEl.classList.add('is-instant');
+      cueEl.style.setProperty('--cue-y', `${rows[state.index].offsetTop - listEl.scrollTop}px`);
+      requestAnimationFrame(() => cueEl.classList.remove('is-instant'));
+    }
+  }, { passive: true });
 
   // Click live cinema screen to watch active project (or step into 01)
   let downPt = null;
@@ -669,6 +682,9 @@
     } else if (proj.vimeo) {
       const src = `https://player.vimeo.com/video/${encodeURIComponent(proj.vimeo)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
       filmFrame.innerHTML = `<iframe src="${src}" title="${esc(proj.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    } else if (proj.driveId) {
+      const src = `https://drive.google.com/file/d/${encodeURIComponent(proj.driveId)}/preview`;
+      filmFrame.innerHTML = `<iframe src="${src}" title="${esc(proj.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     } else if (proj.videoUrl) {
       filmFrame.innerHTML = `<video src="${esc(proj.videoUrl)}" ${proj.still ? `poster="${esc(proj.still)}"` : ''} controls autoplay playsinline></video>`;
     } else if (proj.instagramUrl) {

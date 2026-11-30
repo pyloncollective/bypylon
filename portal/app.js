@@ -84,11 +84,11 @@
       hash: 'b2374a01ef8081dbc4a08a46c4e942fd22e357e3ae2ebafc7898bdb4c4b2bb53',
       defaults: {
         headline: 'Director · Photographer · Writer',
-        infoSubtitle: 'Founder, Director, Cinematographer & Photographer · Pylon Pictures',
-        bio: "Mason Cline is a Toronto-based director, cinematographer, editor, and photographer specializing in music videos, commercial campaigns, short films, and analog visual arts. As founder of Pylon Pictures, he leads creative direction and treatments from initial concept through on-set execution and editorial cut.\n\nWorking across digital cinema, Super 8, 35mm, and 120mm medium-format film, his work pairs kinetic pacing with tactile, lived-in worldbuilding for artists and brands including insyt., Donat Jackson, ZOE, Kai Banks, Prettybxkay, REACH Collective, GBL, and Côté Ibis x New Era.\n\nHis cinematography and analog still photography include the festival-selected short film Thiếu, Nữ (2025), alongside 35mm campaign and documentary portrait series for PATHFINDER, REACH, and SP!KE.",
-        primaryCraft: 'Commercial & Music Video Direction, 35mm & 120mm Film Photography, Offline Editorial & Pacing, Screenwriting & Pitch Treatments, Super 8 & Analog Cinema',
-        secondaryCraft: 'Cinematography (DP), Location Scouting, Creative Producing, Client & Brand Strategy',
-        contactScopes: 'Commercial Direction, Music Video Direction, 35mm / 120mm Photography, Cinematography (DP / Super 8), Editorial, Creative Treatment & Writing',
+        infoSubtitle: 'Director & Writer · Pylon Pictures',
+        bio: "Mason Cline is a Toronto-based director, cinematographer, editor, and photographer specializing in music videos, commercial campaigns, short films, and analog visual arts. As founder of Pylon Pictures, he leads creative direction and treatments from initial concept through on-set execution and editorial cut.\n\nWorking across digital cinema, Super 8, 35mm, and 120mm medium-format film, his work pairs kinetic pacing with tactile, lived-in worldbuilding for artists and brands including insyt., Donat Jackson, ZOE, Kai Banks, Prettybxkay, REACH Collective, GBL, and Côté Ibis x New Era.",
+        primaryCraft: 'Commercial & Music Video Direction, Photography, Screenwriting',
+        secondaryCraft: 'Location Scouting, Editorial, Camera Dept (AC), Producing',
+        contactScopes: 'Commercial Direction, Music Video, Narrative / Writing, Photography, Creative Treatment',
         gear: 'Super 8, 35mm & 120mm Medium Format, Digital Cinema',
         tags: ['Director', 'Cinematographer (DP)', 'Photography', 'Writer', 'Editor', 'Camera / AC'],
         personalSiteUrl: 'https://masoncline.ca',
@@ -101,6 +101,9 @@
         dwellMs: 15000,
         awardsAndPress: 'Thiếu, Nữ — Official Festival Selection\nREACH Collective — 35mm Fashion Campaign\nPATHFINDER (2026) — 35mm Press Portraits\nGBL & Côté Ibis x New Era Campaigns',
         projects: [
+          { id: 'proj_1796069986925_864r', title: 'A.W — Black Friday Pop-Up', category: 'Commercial / Spec', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director, Cinematography & Edit', watchUrl: 'https://drive.google.com/file/d/1bLeilRbvP85E_CIjcMs46vwlS7mqmBAE/view?usp=sharing', stillPreviewUrl: '../assets/images/mason/aww-black-friday.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'proj_1796070537141_oy29', title: 'A.W — "It\'s Never Enough" Polo', category: 'Commercial / Spec', clientOrArtist: 'Polo Campaign', year: '2026', banner: 'Pylon Production', role: 'Director & Edit', watchUrl: 'https://drive.google.com/file/d/1rGZ-O8Gw8Ga6qWtdh2Xn2nAbonwkKkb7/view?usp=sharing', stillPreviewUrl: '../assets/images/mason/aww-its-never-enough.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'proj_1796070979376_ilsw', title: 'Gabriel G — Vices', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director, Editor, Cinematography & Colour', watchUrl: 'https://drive.google.com/file/d/1czdGgEWzasK-RV_sHVx_j8tTLdm2qUgB/view?usp=sharing', stillPreviewUrl: '../assets/images/mason/gabriel-g-vices.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
           { id: 'm1', title: 'insyt. — 360°', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://www.youtube.com/watch?v=CKdqD851gQ0', stillPreviewUrl: '../assets/images/mason/insyt-360.jpg', stillsDriveUrl: '', hoverTimecode: '02:17 – 02:30', laurels: '', featured: true, gallery: [] },
           { id: 'm2', title: 'Donat Jackson — sweartogod!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director', watchUrl: 'https://www.youtube.com/watch?v=a3y5_lFqbsE', stillPreviewUrl: '../assets/images/jackson/sweartogod.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
           { id: 'm3', title: 'insyt. — Heal (feat. Jay Versace & Mileena)', category: 'Music Video', clientOrArtist: 'Co-Dir. Declan McKenna', year: '2026', banner: 'Pylon Production', role: 'Director & Super 8', watchUrl: 'https://youtu.be/2i1VwJyLIs0', stillPreviewUrl: '../assets/images/mason/insyt-heal.jpg', stillsDriveUrl: '', hoverTimecode: '00:57 – 01:08', laurels: '', featured: true, gallery: [] },
@@ -122,18 +125,26 @@
             banner: 'Pylon Production',
             role: 'Photographer & Creative Direction',
             watchUrl: 'https://masoncline.ca',
-            stillPreviewUrl: '../assets/images/mason/reach-04.jpg',
+            stillPreviewUrl: '../assets/images/mason/reach-14.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
             featured: true,
             gallery: [
-              '../assets/images/mason/reach-04.jpg',
+              '../assets/images/mason/reach-14.jpg',
               '../assets/images/mason/reach-01.jpg',
               '../assets/images/mason/reach-02.jpg',
               '../assets/images/mason/reach-03.jpg',
+              '../assets/images/mason/reach-04.jpg',
               '../assets/images/mason/reach-05.jpg',
-              '../assets/images/mason/reach-06.jpg'
+              '../assets/images/mason/reach-06.jpg',
+              '../assets/images/mason/reach-07.jpg',
+              '../assets/images/mason/reach-08.jpg',
+              '../assets/images/mason/reach-09.jpg',
+              '../assets/images/mason/reach-10.jpg',
+              '../assets/images/mason/reach-11.jpg',
+              '../assets/images/mason/reach-12.jpg',
+              '../assets/images/mason/reach-13.jpg'
             ]
           },
           {
@@ -145,18 +156,206 @@
             banner: 'Pylon Production',
             role: '35mm Photographer',
             watchUrl: 'https://masoncline.ca',
-            stillPreviewUrl: '../assets/images/mason/pathfinder-04.jpg',
+            stillPreviewUrl: '../assets/images/mason/pathfinder-02.jpg',
             stillsDriveUrl: '',
             hoverTimecode: '',
             laurels: '',
             featured: true,
             gallery: [
-              '../assets/images/mason/pathfinder-04.jpg',
-              '../assets/images/mason/pathfinder-01.jpg',
               '../assets/images/mason/pathfinder-02.jpg',
+              '../assets/images/mason/pathfinder-01.jpg',
               '../assets/images/mason/pathfinder-03.jpg',
+              '../assets/images/mason/pathfinder-04.jpg',
               '../assets/images/mason/pathfinder-05.jpg',
-              '../assets/images/mason/pathfinder-06.jpg'
+              '../assets/images/mason/pathfinder-06.jpg',
+              '../assets/images/mason/pathfinder-07.jpg',
+              '../assets/images/mason/pathfinder-08.jpg',
+              '../assets/images/mason/pathfinder-09.jpg',
+              '../assets/images/mason/pathfinder-10.jpg',
+              '../assets/images/mason/pathfinder-11.jpg',
+              '../assets/images/mason/pathfinder-12.jpg',
+              '../assets/images/mason/pathfinder-13.jpg',
+              '../assets/images/mason/pathfinder-14.jpg',
+              '../assets/images/mason/pathfinder-15.jpg'
+            ]
+          },
+          {
+            id: 'proj_1796072835379_u5nv',
+            title: 'ZOE — Press Photos',
+            category: 'Photography Series',
+            clientOrArtist: '"Persistent" Release · 35mm',
+            year: '2026',
+            banner: 'Pylon Production',
+            role: 'Photographer',
+            watchUrl: '',
+            stillPreviewUrl: '../assets/images/mason/zoe-press-02.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/zoe-press-02.jpg',
+              '../assets/images/mason/zoe-press-01.jpg',
+              '../assets/images/mason/zoe-press-03.jpg',
+              '../assets/images/mason/zoe-press-04.jpg',
+              '../assets/images/mason/zoe-press-05.jpg',
+              '../assets/images/mason/zoe-press-06.jpg'
+            ]
+          },
+          {
+            id: 'proj_1796073073171_deux',
+            title: 'Kuay & Lucia',
+            category: 'Photography Series',
+            clientOrArtist: 'Editorial Shoot',
+            year: '2025',
+            banner: 'Pylon Production',
+            role: 'Photographer & Creative Director',
+            watchUrl: '',
+            stillPreviewUrl: '../assets/images/mason/kuay-lucia-01.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/kuay-lucia-01.jpg',
+              '../assets/images/mason/kuay-lucia-02.jpg',
+              '../assets/images/mason/kuay-lucia-03.jpg',
+              '../assets/images/mason/kuay-lucia-04.jpg'
+            ]
+          },
+          {
+            id: 'proj_1796073989834_r6pp',
+            title: '"360°" — Press Photos',
+            category: 'Photography Series',
+            clientOrArtist: 'Music Video Press · 35mm',
+            year: '2026',
+            banner: 'Pylon Production',
+            role: 'Photographer',
+            watchUrl: '',
+            stillPreviewUrl: '../assets/images/mason/360-press-05.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/360-press-05.jpg',
+              '../assets/images/mason/360-press-01.jpg',
+              '../assets/images/mason/360-press-02.jpg',
+              '../assets/images/mason/360-press-03.jpg',
+              '../assets/images/mason/360-press-04.jpg',
+              '../assets/images/mason/360-press-06.jpg',
+              '../assets/images/mason/360-press-07.jpg',
+              '../assets/images/mason/360-press-08.jpg',
+              '../assets/images/mason/360-press-09.jpg'
+            ]
+          },
+          {
+            id: 'proj_1796074171849_i6gf',
+            title: '"Toll" — Press Photos',
+            category: 'Photography Series',
+            clientOrArtist: 'Music Video Press · 35mm',
+            year: '2026',
+            banner: 'Pylon Production',
+            role: 'Photographer',
+            watchUrl: '',
+            stillPreviewUrl: '../assets/images/mason/toll-press-01.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/toll-press-01.jpg',
+              '../assets/images/mason/toll-press-02.jpg',
+              '../assets/images/mason/toll-press-03.jpg',
+              '../assets/images/mason/toll-press-04.jpg',
+              '../assets/images/mason/toll-press-05.jpg',
+              '../assets/images/mason/toll-press-06.jpg',
+              '../assets/images/mason/toll-press-07.jpg',
+              '../assets/images/mason/toll-press-08.jpg'
+            ]
+          },
+          {
+            id: 'proj_1796074373806_lhhv',
+            title: '"SP!KE" — BTS',
+            category: 'Photography Series',
+            clientOrArtist: 'Short Film BTS · 35mm',
+            year: '2025',
+            banner: 'Pylon Production',
+            role: 'BTS Photographer',
+            watchUrl: '',
+            stillPreviewUrl: '../assets/images/mason/spike-bts-01.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/spike-bts-01.jpg',
+              '../assets/images/mason/spike-bts-02.jpg',
+              '../assets/images/mason/spike-bts-03.jpg',
+              '../assets/images/mason/spike-bts-04.jpg',
+              '../assets/images/mason/spike-bts-05.jpg',
+              '../assets/images/mason/spike-bts-06.jpg',
+              '../assets/images/mason/spike-bts-07.jpg',
+              '../assets/images/mason/spike-bts-08.jpg',
+              '../assets/images/mason/spike-bts-09.jpg',
+              '../assets/images/mason/spike-bts-10.jpg',
+              '../assets/images/mason/spike-bts-11.jpg',
+              '../assets/images/mason/spike-bts-12.jpg',
+              '../assets/images/mason/spike-bts-13.jpg',
+              '../assets/images/mason/spike-bts-14.jpg'
+            ]
+          },
+          {
+            id: 'proj_1796074572889_s3iw',
+            title: 'Pylon Anniversary',
+            category: 'Photography Series',
+            clientOrArtist: 'Editorial Shoot',
+            year: '2025',
+            banner: 'Pylon Production',
+            role: 'Photographer & Creative Director',
+            watchUrl: '',
+            stillPreviewUrl: '../assets/images/mason/pylon-anniversary-02.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/pylon-anniversary-02.jpg',
+              '../assets/images/mason/pylon-anniversary-01.jpg',
+              '../assets/images/mason/pylon-anniversary-03.jpg',
+              '../assets/images/mason/pylon-anniversary-04.jpg',
+              '../assets/images/mason/pylon-anniversary-05.jpg',
+              '../assets/images/mason/pylon-anniversary-06.jpg',
+              '../assets/images/mason/pylon-anniversary-07.jpg'
+            ]
+          },
+          {
+            id: 'proj_1796075192253_dojj',
+            title: 'Thiếu, Nữ — Photo Series',
+            category: 'Photography Series',
+            clientOrArtist: 'Extension of Short Film · 35mm & 120mm',
+            year: '2025',
+            banner: 'Pylon Production',
+            role: 'Photographer',
+            watchUrl: '',
+            stillPreviewUrl: '../assets/images/mason/thieu-nu-series-01.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/thieu-nu-series-01.jpg',
+              '../assets/images/mason/thieu-nu-series-02.jpg',
+              '../assets/images/mason/thieu-nu-series-03.jpg',
+              '../assets/images/mason/thieu-nu-series-04.jpg',
+              '../assets/images/mason/thieu-nu-series-05.jpg',
+              '../assets/images/mason/thieu-nu-series-06.jpg',
+              '../assets/images/mason/thieu-nu-series-07.jpg',
+              '../assets/images/mason/thieu-nu-series-08.jpg',
+              '../assets/images/mason/thieu-nu-series-09.jpg',
+              '../assets/images/mason/thieu-nu-series-10.jpg',
+              '../assets/images/mason/thieu-nu-series-11.jpg',
+              '../assets/images/mason/thieu-nu-series-12.jpg'
             ]
           }
         ]
@@ -1137,6 +1336,9 @@
     const vmMatch = clean.match(/vimeo\.com\/(?:video\/)?(\d{6,12})/);
     if (vmMatch) return { type: 'vimeo', id: vmMatch[1] };
 
+    const gdMatch = clean.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{18,})/);
+    if (gdMatch) return { type: 'drive', id: gdMatch[1] };
+
     if (/\.(mp4|webm|mov)(\?|$)/i.test(clean) || clean.startsWith('../') || clean.startsWith('blob:') || clean.startsWith('data:video')) {
       return { type: 'mp4', url: clean };
     }
@@ -1356,6 +1558,8 @@
       frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(src.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
     } else if (src && src.type === 'vimeo') {
       frame.innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(src.id)}?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    } else if (src && src.type === 'drive') {
+      frame.innerHTML = `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(src.id)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     } else if (src && src.type === 'mp4') {
       const poster = stillForProject(p);
       frame.innerHTML = `<video src="${esc(src.url)}" ${poster ? `poster="${esc(poster)}"` : ''} controls autoplay playsinline></video>`;
@@ -2918,6 +3122,7 @@
         if (galClean.length) entry.gallery = galClean;
         else if (src && src.type === 'youtube') entry.youtube = src.id;
         else if (src && src.type === 'vimeo') entry.vimeo = src.id;
+        else if (src && src.type === 'drive') entry.driveId = src.id;
         else if (src && src.type === 'mp4') entry.videoUrl = src.url;
         else if (p.watchUrl && /instagram\.com\//i.test(p.watchUrl)) entry.instagramUrl = p.watchUrl.trim();
         else if (p.watchUrl && /^https?:\/\//i.test(p.watchUrl.trim())) entry.externalUrl = p.watchUrl.trim();

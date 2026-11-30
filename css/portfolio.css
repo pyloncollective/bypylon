@@ -446,7 +446,14 @@ body.is-opening .mast-name__clip {
 .programme-list {
   width: calc((100% - 11 * var(--gap)) / 4 + 2 * var(--gap));
   min-width: 260px;
+  max-height: calc(100dvh - var(--mast-h) - var(--edge) * 2 - 20px);
+  overflow-y: auto;
+  scrollbar-width: none;
   pointer-events: auto;
+}
+
+.programme-list::-webkit-scrollbar {
+  display: none;
 }
 
 .programme-row {
@@ -493,7 +500,7 @@ body.is-opening .mast-name__clip {
   height: var(--row);
   align-items: center;
   white-space: nowrap;
-  transform: translateY(calc(var(--i, 0) * var(--row)));
+  transform: translateY(var(--cue-y, calc(var(--i, 0) * var(--row))));
   transition: transform 0.58s var(--ease-out), opacity 0.35s ease;
   pointer-events: none;
 }
