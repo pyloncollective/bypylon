@@ -85,8 +85,8 @@
       defaults: {
         headline: 'Director · Photographer · Writer',
         infoSubtitle: 'Founder, Director, Cinematographer & Photographer · Pylon Pictures',
-        bio: "Mason Cline is a Toronto-based director, cinematographer, editor, and photographer specializing in music videos, commercial campaigns, short films, and analog visual arts. As founder of Pylon Pictures, he leads creative direction and treatments from initial concept through on-set execution and editorial cut.\n\nWorking across digital cinema, Super 8, 35mm, and 120mm medium-format film, his work pairs kinetic pacing with tactile, lived-in worldbuilding for artists and brands including insyt., Donat Jackson, ZOE, Kai Banks, Prettybxkay, REACH Collective, GBL, and Côté Ibis x New Era.",
-        primaryCraft: 'Commercial & Music Video Direction, 35mm & 120mm Film Photography, Offline Editorial, Screenwriting & Treatments, Super 8',
+        bio: "Mason Cline is a Toronto-based director, cinematographer, editor, and photographer specializing in music videos, commercial campaigns, short films, and analog visual arts. As founder of Pylon Pictures, he leads creative direction and treatments from initial concept through on-set execution and editorial cut.\n\nWorking across digital cinema, Super 8, 35mm, and 120mm medium-format film, his work pairs kinetic pacing with tactile, lived-in worldbuilding for artists and brands including insyt., Donat Jackson, ZOE, Kai Banks, Prettybxkay, REACH Collective, GBL, and Côté Ibis x New Era.\n\nHis cinematography and analog still photography include the festival-selected short film Thiếu, Nữ (2025), alongside 35mm campaign and documentary portrait series for PATHFINDER, REACH, and SP!KE.",
+        primaryCraft: 'Commercial & Music Video Direction, 35mm & 120mm Film Photography, Offline Editorial & Pacing, Screenwriting & Pitch Treatments, Super 8 & Analog Cinema',
         secondaryCraft: 'Cinematography (DP), Location Scouting, Creative Producing, Client & Brand Strategy',
         contactScopes: 'Commercial Direction, Music Video Direction, 35mm / 120mm Photography, Cinematography (DP / Super 8), Editorial, Creative Treatment & Writing',
         gear: 'Super 8, 35mm & 120mm Medium Format, Digital Cinema',
@@ -96,23 +96,69 @@
         instagramUrl: 'https://www.instagram.com/mason.clinee/',
         otherLinks: 'https://www.instagram.com/planetbogus/',
         reelUrl: '../assets/videos/mason-reel-loop.mp4',
+        heroSourceUrl: 'https://drive.google.com/drive/folders/1CO2H5MGhLcMvEP9LDA6cI3K6AviDH3Pu?usp=sharing',
         heroPosterUrl: '../assets/images/mason/opening-poster.jpg',
+        dwellMs: 15000,
         awardsAndPress: 'Thiếu, Nữ — Official Festival Selection\nREACH Collective — 35mm Fashion Campaign\nPATHFINDER (2026) — 35mm Press Portraits\nGBL & Côté Ibis x New Era Campaigns',
         projects: [
-          { id: 'm1', title: 'insyt. — 360°', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://www.youtube.com/watch?v=CKdqD851gQ0', stillPreviewUrl: '../assets/images/mason/insyt-360.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm2', title: 'Donat Jackson — sweartogod!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director', watchUrl: 'https://www.youtube.com/watch?v=a3y5_lFqbsE', stillPreviewUrl: '../assets/images/jackson/sweartogod.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm3', title: 'insyt. — Heal (feat. Jay Versace & Mileena)', category: 'Music Video', clientOrArtist: 'Co-Dir. Declan McKenna', year: '2026', banner: 'Pylon Production', role: 'Director & Super 8', watchUrl: 'https://youtu.be/2i1VwJyLIs0', stillPreviewUrl: '../assets/images/mason/insyt-heal.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm4', title: 'Donat Jackson — needmoretime!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://www.youtube.com/watch?v=m3GzM8sJ_V8', stillPreviewUrl: '../assets/images/mason/needmoretime.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm5', title: 'insyt. — Toll', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director, Editor & Super 8', watchUrl: 'https://www.youtube.com/watch?v=chQBG5lTCnM', stillPreviewUrl: '../assets/images/mason/insyt-toll.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm6', title: 'ZOE — Attitude & Motion', category: 'Music Video', clientOrArtist: 'Co-Dir. Maya Chariandy', year: '2025', banner: 'Pylon Production', role: 'Director, DP, Edit & Colour', watchUrl: 'https://youtu.be/EfRm28PLvKA', stillPreviewUrl: '../assets/images/mason/zoe-attitude-motion.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm7', title: 'Kai Banks — Maze', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://youtu.be/PFcnSxjB-KM', stillPreviewUrl: '../assets/images/mason/kai-banks-maze.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm8', title: 'Thiếu, Nữ', category: 'Narrative Short', clientOrArtist: 'Dir. Thuỵ Huỳnh Thái', year: '2025', banner: 'Pylon Production', role: 'Director of Photography, Colour & 35mm Photo', watchUrl: 'https://youtu.be/66nTpR10RQQ', stillPreviewUrl: '../assets/images/mason/thieu-nu.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: 'Official Festival Selection', featured: true },
-          { id: 'm9', title: 'insyt. — Puppet Strings', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://youtu.be/6GvYSWZT93s', stillPreviewUrl: '../assets/images/mason/insyt-puppet-strings.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm10', title: 'Prettybxkay — 4nicate', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director, Editor & Super 8', watchUrl: 'https://www.youtube.com/watch?v=ZTq6Xg301Eg', stillPreviewUrl: '../assets/images/mason/prettybxkay-4nicate.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm11', title: 'GBL — Gangsta is Gorgeous', category: 'Commercial / Spec', clientOrArtist: 'Khaki Set Campaign', year: '2025', banner: 'Pylon Production', role: 'Director, DP, Editor & Colour', watchUrl: 'https://www.instagram.com/p/DP7EbUoEogg/', stillPreviewUrl: '../assets/images/mason/gbl-campaign.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm12', title: 'Côté Ibis — Draft Day (New Era)', category: 'Commercial / Spec', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://mukpost.com/portfolio-assets/videos/draft-night.mp4', stillPreviewUrl: '../assets/images/mason/cote-ibis-draft-day.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm13', title: 'REACH Collective — 35mm Campaign', category: 'Photography Series', clientOrArtist: '35mm Film Campaign', year: '2025', banner: 'Pylon Production', role: 'Photographer & Creative Direction', watchUrl: 'https://masoncline.ca', stillPreviewUrl: '../assets/images/mason/reach-04.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true },
-          { id: 'm14', title: 'PATHFINDER — 35mm Portraits', category: 'Photography Series', clientOrArtist: 'Documentary Press Series', year: '2026', banner: 'Pylon Production', role: '35mm Photographer', watchUrl: 'https://masoncline.ca', stillPreviewUrl: '../assets/images/mason/pathfinder-04.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true }
+          { id: 'm1', title: 'insyt. — 360°', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://www.youtube.com/watch?v=CKdqD851gQ0', stillPreviewUrl: '../assets/images/mason/insyt-360.jpg', stillsDriveUrl: '', hoverTimecode: '02:17 – 02:30', laurels: '', featured: true, gallery: [] },
+          { id: 'm2', title: 'Donat Jackson — sweartogod!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director', watchUrl: 'https://www.youtube.com/watch?v=a3y5_lFqbsE', stillPreviewUrl: '../assets/images/jackson/sweartogod.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'm3', title: 'insyt. — Heal (feat. Jay Versace & Mileena)', category: 'Music Video', clientOrArtist: 'Co-Dir. Declan McKenna', year: '2026', banner: 'Pylon Production', role: 'Director & Super 8', watchUrl: 'https://youtu.be/2i1VwJyLIs0', stillPreviewUrl: '../assets/images/mason/insyt-heal.jpg', stillsDriveUrl: '', hoverTimecode: '00:57 – 01:08', laurels: '', featured: true, gallery: [] },
+          { id: 'm4', title: 'Donat Jackson — needmoretime!', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://www.youtube.com/watch?v=m3GzM8sJ_V8', stillPreviewUrl: '../assets/images/mason/needmoretime.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'm5', title: 'insyt. — Toll', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2026', banner: 'Pylon Production', role: 'Director, Editor & Super 8', watchUrl: 'https://www.youtube.com/watch?v=chQBG5lTCnM', stillPreviewUrl: '../assets/images/mason/insyt-toll.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'm6', title: 'ZOE — Attitude & Motion', category: 'Music Video', clientOrArtist: 'Co-Dir. Maya Chariandy', year: '2025', banner: 'Pylon Production', role: 'Director, DP, Edit & Colour', watchUrl: 'https://youtu.be/EfRm28PLvKA', stillPreviewUrl: '../assets/images/mason/zoe-attitude-motion.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'm7', title: 'Kai Banks — Maze', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://youtu.be/PFcnSxjB-KM', stillPreviewUrl: '../assets/images/mason/kai-banks-maze.jpg', stillsDriveUrl: '', hoverTimecode: '00:45 – 00:55', laurels: '', featured: true, gallery: [] },
+          { id: 'm8', title: 'Thiếu, Nữ', category: 'Narrative Short', clientOrArtist: 'Dir. Thuỵ Huỳnh Thái', year: '2025', banner: 'Pylon Production', role: 'Director of Photography, Colour & 35mm Photo', watchUrl: 'https://youtu.be/66nTpR10RQQ', stillPreviewUrl: '../assets/images/mason/thieu-nu.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: 'Official Festival Selection', featured: true, gallery: [] },
+          { id: 'm9', title: 'insyt. — Puppet Strings', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://youtu.be/6GvYSWZT93s', stillPreviewUrl: '../assets/images/mason/insyt-puppet-strings.jpg', stillsDriveUrl: '', hoverTimecode: '00:46 – 00:50', laurels: '', featured: true, gallery: [] },
+          { id: 'm10', title: 'Prettybxkay — 4nicate', category: 'Music Video', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director, Editor & Super 8', watchUrl: 'https://www.youtube.com/watch?v=ZTq6Xg301Eg', stillPreviewUrl: '../assets/images/mason/prettybxkay-4nicate.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'm11', title: 'GBL — Gangsta is Gorgeous', category: 'Commercial / Spec', clientOrArtist: 'Khaki Set Campaign', year: '2025', banner: 'Pylon Production', role: 'Director, DP, Editor & Colour', watchUrl: 'https://www.instagram.com/p/DP7EbUoEogg/', stillPreviewUrl: '../assets/images/mason/gbl-campaign.jpg', stillsDriveUrl: '', hoverTimecode: '', laurels: '', featured: true, gallery: [] },
+          { id: 'm12', title: 'Côté Ibis — Draft Day (New Era)', category: 'Commercial / Spec', clientOrArtist: 'Pylon Pictures', year: '2025', banner: 'Pylon Production', role: 'Director & Editor', watchUrl: 'https://mukpost.com/portfolio-assets/videos/draft-night.mp4', stillPreviewUrl: '../assets/images/mason/cote-ibis-draft-day.jpg', stillsDriveUrl: '', hoverTimecode: '03:06 – 03:27', laurels: '', featured: true, gallery: [] },
+          {
+            id: 'm13',
+            title: 'REACH Collective — 35mm Campaign',
+            category: 'Photography Series',
+            clientOrArtist: 'Editorial Fashion Campaign · 35mm Film',
+            year: '2025',
+            banner: 'Pylon Production',
+            role: 'Photographer & Creative Direction',
+            watchUrl: 'https://masoncline.ca',
+            stillPreviewUrl: '../assets/images/mason/reach-04.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/reach-04.jpg',
+              '../assets/images/mason/reach-01.jpg',
+              '../assets/images/mason/reach-02.jpg',
+              '../assets/images/mason/reach-03.jpg',
+              '../assets/images/mason/reach-05.jpg',
+              '../assets/images/mason/reach-06.jpg'
+            ]
+          },
+          {
+            id: 'm14',
+            title: 'PATHFINDER — 35mm Portraits',
+            category: 'Photography Series',
+            clientOrArtist: 'Documentary Press Series · 35mm Film',
+            year: '2026',
+            banner: 'Pylon Production',
+            role: '35mm Photographer',
+            watchUrl: 'https://masoncline.ca',
+            stillPreviewUrl: '../assets/images/mason/pathfinder-04.jpg',
+            stillsDriveUrl: '',
+            hoverTimecode: '',
+            laurels: '',
+            featured: true,
+            gallery: [
+              '../assets/images/mason/pathfinder-04.jpg',
+              '../assets/images/mason/pathfinder-01.jpg',
+              '../assets/images/mason/pathfinder-02.jpg',
+              '../assets/images/mason/pathfinder-03.jpg',
+              '../assets/images/mason/pathfinder-05.jpg',
+              '../assets/images/mason/pathfinder-06.jpg'
+            ]
+          }
         ]
       }
     },
@@ -391,8 +437,14 @@
     return /^https?:\/\/(lh3\.googleusercontent\.com\/d\/|drive\.google\.com\/)/i.test(clean);
   }
 
+  function isLiveSiteMediaUrl(raw) {
+    const clean = String(raw || '').trim();
+    if (!clean) return false;
+    return /^(\.\.\/|\/)?assets\/images\//i.test(clean) || /^https?:\/\/.+\.(jpe?g|png|webp|avif|gif|svg)(\?.*)?$/i.test(clean);
+  }
+
   function isDriveOrUploadedMediaRef(raw) {
-    return isUploadedMediaRef(raw) || isCloudMediaUrl(raw);
+    return isUploadedMediaRef(raw) || isCloudMediaUrl(raw) || isLiveSiteMediaUrl(raw);
   }
 
   function getMediaPillMeta(raw) {
@@ -400,6 +452,7 @@
     const st = mediaSyncStatus.get(clean);
     if (st === 'syncing') return { cls: 'is-syncing', text: 'Uploading to Drive...' };
     if (isCloudMediaUrl(clean)) return { cls: '', text: 'Synced to Drive ✓' };
+    if (isLiveSiteMediaUrl(clean)) return { cls: '', text: 'Live on Site ✓' };
     if (st === 'local') return { cls: 'is-local', text: 'Saved Locally (Sync Pending)' };
     return { cls: 'is-local', text: 'Still Uploaded (Local)' };
   }
@@ -507,6 +560,11 @@
     if (s.heroPosterUrl && String(s.heroPosterUrl).startsWith('idb://')) keys.add(s.heroPosterUrl);
     (s.projects || []).forEach((p) => {
       if (p && p.stillPreviewUrl && String(p.stillPreviewUrl).startsWith('idb://')) keys.add(p.stillPreviewUrl);
+      if (p && Array.isArray(p.gallery)) {
+        p.gallery.forEach((g) => {
+          if (g && String(g).startsWith('idb://')) keys.add(g);
+        });
+      }
     });
     (s.sponsors || []).forEach((sp) => {
       if (sp && sp.logoUrl && String(sp.logoUrl).startsWith('idb://')) keys.add(sp.logoUrl);
@@ -639,7 +697,8 @@
       stillsDriveUrl: '',
       hoverTimecode: '',
       laurels: '',
-      featured: true
+      featured: true,
+      gallery: []
     };
   }
 
@@ -675,13 +734,14 @@
       heroPosterUrl: d.heroPosterUrl || '',
       needReelCutHelp: false,
       heroType: 'video-loop',
-      heroSourceUrl: '',
+      heroSourceUrl: d.heroSourceUrl || '',
       heroTimecode: '',
+      dwellMs: d.dwellMs || 0,
       cvFileName: '',
       cvDriveUrl: '',
       cvExtractedText: '',
       projects: Array.isArray(d.projects) && d.projects.length
-        ? d.projects.map((p) => ({ ...p }))
+        ? d.projects.map((p) => ({ ...p, gallery: Array.isArray(p.gallery) ? [...p.gallery] : [] }))
         : [createEmptyProject()],
       sponsors: Array.isArray(d.sponsors) && d.sponsors.length
         ? d.sponsors.map((sp) => ({ ...sp }))
@@ -709,7 +769,14 @@
       const raw = localStorage.getItem(STORAGE_PREFIX + memberKey);
       if (!raw) return base;
       const parsed = JSON.parse(raw);
+      const isStaleSingleTestDraft =
+        Array.isArray(parsed.projects) &&
+        parsed.projects.length === 1 &&
+        base.projects.length > 3 &&
+        String(parsed.projects[0]?.id || '').startsWith('proj_179494');
+
       const hasFilledProjects =
+        !isStaleSingleTestDraft &&
         Array.isArray(parsed.projects) &&
         parsed.projects.some((p) => p && p.title && p.title.trim());
 
@@ -721,12 +788,26 @@
           ...(parsed.enabledInfoCols || {})
         },
         projects: hasFilledProjects
-          ? parsed.projects.map((p) => ({ stillPreviewUrl: '', ...p }))
-          : base.projects,
+          ? parsed.projects.map((p) => ({
+              stillPreviewUrl: '',
+              ...p,
+              gallery: Array.isArray(p.gallery) ? [...p.gallery] : []
+            }))
+          : base.projects.map((p) => ({
+              ...p,
+              gallery: Array.isArray(p.gallery) ? [...p.gallery] : []
+            })),
         sponsors: Array.isArray(parsed.sponsors)
           ? parsed.sponsors.map((sp) => ({ ...createEmptySponsor(), ...sp }))
           : base.sponsors
       };
+
+      // If a drive folder URL was saved into reelUrl when a native live MP4 loop already exists on the site,
+      // move the Drive folder into heroSourceUrl and restore the live MP4 loop so the preview stage plays video
+      if (isStaleSingleTestDraft && base.reelUrl && String(merged.reelUrl || '').includes('drive.google.com/drive/folders/')) {
+        merged.heroSourceUrl = merged.reelUrl;
+        merged.reelUrl = base.reelUrl;
+      }
 
       // Backfill live defaults if an older blank draft had empty strings
       ['bio', 'infoSubtitle', 'reelUrl', 'heroPosterUrl', 'awardsAndPress', 'personalSiteUrl', 'personalSiteLabel', 'instagramUrl', 'videoChannelUrl', 'otherLinks', 'gear'].forEach((k) => {
@@ -756,7 +837,8 @@
       projects: Array.isArray(s.projects)
         ? s.projects.map((p) => ({
             ...p,
-            stillPreviewUrl: stripHeavy(p.stillPreviewUrl)
+            stillPreviewUrl: stripHeavy(p.stillPreviewUrl),
+            gallery: Array.isArray(p.gallery) ? p.gallery.map(stripHeavy).filter(Boolean) : []
           }))
         : [],
       sponsors: Array.isArray(s.sponsors)
@@ -862,6 +944,14 @@
         const p = state.projects[i];
         if (p && p.stillPreviewUrl && String(p.stillPreviewUrl).startsWith('idb://')) {
           await tryPromote(p.stillPreviewUrl, `proj_${p.id || i}`, p.title || `Project ${i + 1}`, (u) => { p.stillPreviewUrl = u; });
+        }
+        if (p && Array.isArray(p.gallery)) {
+          for (let gIdx = 0; gIdx < p.gallery.length; gIdx++) {
+            const gRef = p.gallery[gIdx];
+            if (gRef && String(gRef).startsWith('idb://')) {
+              await tryPromote(gRef, `gal_${p.id || i}_${gIdx}`, `${p.title || 'Series'} #${gIdx + 1}`, (u) => { p.gallery[gIdx] = u; });
+            }
+          }
         }
       }
     }
@@ -1163,8 +1253,30 @@
     document.getElementById('csFilmRoles').textContent = p.role || '—';
 
     const frame = document.getElementById('csFilmFrame');
+    const gal = Array.isArray(p.gallery) ? p.gallery.map(resolveMediaSrc).filter(Boolean) : [];
     const src = parseWatchSource(p.watchUrl);
-    if (src && src.type === 'youtube') {
+    if (gal.length > 0) {
+      let gIdx = 0;
+      frame.innerHTML = `
+        <div style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:#000;">
+          <img id="csGalImg" src="${esc(gal[0])}" alt="" style="max-width:100%; max-height:100%; object-fit:contain; cursor:pointer;" title="Click for next photo">
+          <div style="position:absolute; bottom:8px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.78); border:1px solid rgba(255,255,255,0.18); padding:4px 10px; font-family:'IBM Plex Mono',monospace; font-size:10px;">
+            <button type="button" id="csGalPrev" style="background:none;border:none;color:#fff;cursor:pointer;">&larr; Prev</button>
+            <span id="csGalCount">01 / ${String(gal.length).padStart(2, '0')}</span>
+            <button type="button" id="csGalNext" style="background:none;border:none;color:#fff;cursor:pointer;">Next &rarr;</button>
+          </div>
+        </div>`;
+      const imgEl = document.getElementById('csGalImg');
+      const cntEl = document.getElementById('csGalCount');
+      const stepGal = (d) => {
+        gIdx = (gIdx + d + gal.length) % gal.length;
+        imgEl.src = gal[gIdx];
+        cntEl.textContent = `${String(gIdx + 1).padStart(2, '0')} / ${String(gal.length).padStart(2, '0')}`;
+      };
+      imgEl.addEventListener('click', () => stepGal(1));
+      document.getElementById('csGalPrev').addEventListener('click', () => stepGal(-1));
+      document.getElementById('csGalNext').addEventListener('click', () => stepGal(1));
+    } else if (src && src.type === 'youtube') {
       frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(src.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
     } else if (src && src.type === 'vimeo') {
       frame.innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(src.id)}?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
@@ -2240,7 +2352,20 @@
   }
 
   function renderProjectsStep(body) {
+    const defaultProjs = CREW[activeMemberKey]?.defaults?.projects || [];
+    const filledCount = (state.projects || []).filter((p) => p && p.title && p.title.trim()).length;
+    const missingLiveCredits = defaultProjs.length > 0 && filledCount < defaultProjs.length;
+
     body.innerHTML = `
+      <div class="credits-toolbar">
+        <div class="credits-toolbar-left">
+          <button type="button" class="btn btn-sm btn-primary" id="addProjectTopBtn">+ Add New Work at Top (#01)</button>
+          <button type="button" class="btn btn-sm btn-paper" id="addProjectTopEndBtn">+ Add Credit at Bottom</button>
+          ${missingLiveCredits ? `<button type="button" class="btn btn-sm" id="restoreLiveCreditsBtn" style="border-color:var(--orange); color:var(--orange);">Load All ${defaultProjs.length} Live Site Credits</button>` : ''}
+        </div>
+        <span class="mono" style="font-size:11px; color:var(--muted);">${filledCount} Active Credit${filledCount === 1 ? '' : 's'}</span>
+      </div>
+
       <div class="cv-box" id="cvDropBox">
         <div class="cv-top">
           <div>
@@ -2353,6 +2478,31 @@
                 <input class="input" data-pfield="hoverTimecode" data-idx="${idx}" value="${esc(p.hoverTimecode)}" placeholder="e.g. 01:14 – 01:20">
               </div>
             </div>
+
+            ${(p.category === 'Photography Series' || (Array.isArray(p.gallery) && p.gallery.length > 0)) ? `
+            <div class="field">
+              <label>Photo Series Gallery (${Array.isArray(p.gallery) ? p.gallery.length : 0} frames) <span class="hint-inline">Shown when visitors click into this series</span></label>
+              <div class="gallery-strip-box" data-galdrop="${idx}">
+                <div class="gallery-strip-head">
+                  <span class="mono" style="font-size:11px; color:var(--muted);">Drag &amp; drop photos here or select multiple files</span>
+                  <label class="btn btn-sm" style="cursor:pointer;">
+                    + Upload Gallery Photos
+                    <input type="file" data-galfile="${idx}" accept="image/*" multiple hidden>
+                  </label>
+                </div>
+                ${Array.isArray(p.gallery) && p.gallery.length ? `
+                <div class="gallery-thumbs-grid">
+                  ${p.gallery.map((gUrl, gIdx) => `
+                    <div class="gallery-thumb-card">
+                      <img src="${esc(resolveMediaSrc(gUrl))}" alt="">
+                      <button type="button" class="gallery-thumb-del" data-galdel="${idx}:${gIdx}" title="Remove photo">&times;</button>
+                    </div>
+                  `).join('')}
+                </div>
+                ` : ''}
+              </div>
+            </div>
+            ` : ''}
           </div>
         `).join('')}
       </div>
@@ -2370,6 +2520,125 @@
         state.projects[idx][key] = el.value;
         previewHoveredIdx = idx;
         saveLocalState();
+        if (key === 'category') renderProjectsStep(body);
+      });
+    });
+
+    const addTopBtn = document.getElementById('addProjectTopBtn');
+    if (addTopBtn) {
+      addTopBtn.addEventListener('click', () => {
+        state.projects.unshift(createEmptyProject());
+        previewHoveredIdx = 0;
+        saveLocalState();
+        renderProjectsStep(body);
+        const firstCard = body.querySelector('[data-proj-idx="0"] input[data-pfield="title"]');
+        if (firstCard) firstCard.focus();
+        showToast('Added new Row #01 at top of programme');
+      });
+    }
+
+    const addTopEndBtn = document.getElementById('addProjectTopEndBtn');
+    if (addTopEndBtn) {
+      addTopEndBtn.addEventListener('click', () => {
+        state.projects.push(createEmptyProject());
+        saveLocalState();
+        renderProjectsStep(body);
+        const cards = body.querySelectorAll('[data-proj-idx]');
+        const lastCard = cards[cards.length - 1];
+        if (lastCard) lastCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
+    const restoreBtn = document.getElementById('restoreLiveCreditsBtn');
+    if (restoreBtn) {
+      restoreBtn.addEventListener('click', () => {
+        const liveProjs = (CREW[activeMemberKey]?.defaults?.projects || []).map((p) => ({
+          ...p,
+          gallery: Array.isArray(p.gallery) ? [...p.gallery] : []
+        }));
+        const liveTitles = new Set(liveProjs.map((p) => p.title.trim().toLowerCase()));
+        const customExtras = (state.projects || []).filter(
+          (p) =>
+            p &&
+            p.title &&
+            p.title.trim() &&
+            !String(p.id || '').startsWith('proj_179494') &&
+            !liveTitles.has(p.title.trim().toLowerCase())
+        );
+        state.projects = [...customExtras, ...liveProjs];
+        saveLocalState();
+        syncToCloud(false);
+        renderProjectsStep(body);
+        showToast(`Loaded ${liveProjs.length} live site credits`);
+      });
+    }
+
+    const handleGalleryFiles = async (idx, fileList) => {
+      if (!fileList || !fileList.length || !state.projects[idx]) return;
+      if (!Array.isArray(state.projects[idx].gallery)) state.projects[idx].gallery = [];
+      for (const file of Array.from(fileList)) {
+        const gIdx = state.projects[idx].gallery.length;
+        state.projects[idx].gallery.push('');
+        await handleMediaFileUpload({
+          file,
+          slotKey: `gal_${state.projects[idx].id || idx}_${Date.now()}_${gIdx}`,
+          label: `${state.projects[idx].title || 'Photo Series'} #${gIdx + 1}`,
+          maxW: 1920,
+          getRef: () => state.projects[idx]?.gallery?.[gIdx] || '',
+          setRef: (val) => {
+            if (!state.projects[idx]) return;
+            state.projects[idx].gallery[gIdx] = val;
+            if (!state.projects[idx].stillPreviewUrl) state.projects[idx].stillPreviewUrl = val;
+          },
+          onUpdate: () => {
+            if (STEPS[currentStepIdx]?.id === 'projects') renderProjectsStep(body);
+            renderLivePreview();
+          },
+          toastLabel: `Gallery photo #${gIdx + 1}`
+        });
+      }
+    };
+
+    body.querySelectorAll('[data-galfile]').forEach((inp) => {
+      inp.addEventListener('change', (e) => {
+        const idx = Number(inp.dataset.galfile);
+        const files = e.target.files;
+        handleGalleryFiles(idx, files);
+        e.target.value = '';
+      });
+    });
+
+    body.querySelectorAll('[data-galdrop]').forEach((dz) => {
+      const idx = Number(dz.dataset.galdrop);
+      dz.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dz.classList.add('is-dragover');
+      });
+      dz.addEventListener('dragleave', (e) => {
+        e.stopPropagation();
+        if (!dz.contains(e.relatedTarget)) dz.classList.remove('is-dragover');
+      });
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dz.classList.remove('is-dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          handleGalleryFiles(idx, e.dataTransfer.files);
+        }
+      });
+    });
+
+    body.querySelectorAll('[data-galdel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [pIdx, gIdx] = btn.dataset.galdel.split(':').map(Number);
+        const proj = state.projects[pIdx];
+        if (!proj || !Array.isArray(proj.gallery)) return;
+        const removed = proj.gallery.splice(gIdx, 1)[0];
+        deleteMediaAsset(removed);
+        mediaSyncStatus.delete(removed);
+        saveLocalState();
+        renderProjectsStep(body);
       });
     });
 
@@ -2566,9 +2835,15 @@
           focus: 0.45,
           shade: [0.54, 0.64]
         };
-        if (src && src.type === 'youtube') entry.youtube = src.id;
+        const galClean = Array.isArray(p.gallery)
+          ? p.gallery.filter((g) => g && String(g).trim() && !isUploadedMediaRef(g)).map((g) => g.trim())
+          : [];
+        if (galClean.length) entry.gallery = galClean;
+        else if (src && src.type === 'youtube') entry.youtube = src.id;
         else if (src && src.type === 'vimeo') entry.vimeo = src.id;
         else if (src && src.type === 'mp4') entry.videoUrl = src.url;
+        else if (p.watchUrl && /instagram\.com\//i.test(p.watchUrl)) entry.instagramUrl = p.watchUrl.trim();
+        else if (p.watchUrl && /^https?:\/\//i.test(p.watchUrl.trim())) entry.externalUrl = p.watchUrl.trim();
         return entry;
       });
 
@@ -2596,6 +2871,7 @@
         still: state.heroPosterUrl && state.heroPosterUrl.trim() && !isUploadedMediaRef(state.heroPosterUrl)
           ? state.heroPosterUrl.trim()
           : undefined,
+        dwellMs: state.dwellMs && Number(state.dwellMs) > 0 ? Number(state.dwellMs) : undefined,
         focus: 0.4,
         shade: [0.54, 0.64]
       },
