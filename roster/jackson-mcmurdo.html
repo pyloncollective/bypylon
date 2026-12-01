@@ -46,7 +46,7 @@
     </nav>
   </header>
 
-  <!-- HOME VIEW: Bottom-left numbered programme list + sliding horizontal cue bar -->
+  <!-- HOME VIEW: 4-Column Discipline Matrix + Docked Cue Strip -->
   <main class="programme" id="programme">
     <ol class="programme-list" id="programmeList" aria-label="Selected credits"></ol>
 
@@ -161,10 +161,11 @@
     </div>
   </section>
 
-  <!-- Artist Data Configuration (Reusable Schema for all 11 Pylon Members) -->
+  <!-- Artist Data Configuration -->
   <script>
     window.PYLON_PORTFOLIO = {
       slug: "jackson-mcmurdo",
+      syncedAt: "2026-12-01T01:00:00.000Z",
       name: "Jackson McMurdo",
       roleLine: "Post & Colour · DIT · Sound",
       location: "Toronto",
@@ -184,16 +185,24 @@
       landing: {
         previewMp4: "../assets/videos/home-reel-colour.mp4",
         still: "../assets/images/home-reel-colour-poster.jpg",
+        dwellMs: 15000,
         focus: 0.35,
-        shade: [0.54, 0.66]
+        shade: [0.54, 0.72]
       },
+
+      columns: [
+        { key: "flagship",   num: "01", title: "Flagship",              shortTitle: "Flagship" },
+        { key: "commercial", num: "02", title: "Commercial & Doc",      shortTitle: "Brand" },
+        { key: "sound",      num: "03", title: "Sound & Post",          shortTitle: "Sound" },
+        { key: "live",       num: "04", title: "Live Visuals & Design", shortTitle: "Live" }
+      ],
 
       info: {
         subtitle: "Head of Operations & Post Supervisor · Pylon Pictures",
         paragraphs: [
-          "Jackson McMurdo is a Toronto-based post-production supervisor, lead colourist, editor, and re-recording mixer. At Pylon Pictures, he oversees technical workflows from on-set camera and DIT management through offline editorial, DaVinci Wide Gamut colour pipelines, sound design, and final master delivery.",
-          "Trained at Toronto Metropolitan University (BFA Film Studies, '26) and founder of independent Toronto finishing studio <a href=\"https://mukpost.com\" target=\"_blank\" rel=\"noopener\">Muk Post</a>, he bridges camera-department precision with obsessive finishing craft across commercials, music videos, documentaries, and 16mm narrative films.",
-          "His work as a director, cinematographer, and finisher has screened through MDFF at TIFF Bell Lightbox and been featured in Cinema Scope."
+          "Jackson McMurdo is a Toronto-based post-production supervisor, lead colourist, editor, and re-recording mixer. At Pylon Pictures, he oversees technical workflows from on-set camera, location audio, and DIT management through offline editorial, DaVinci Wide Gamut colour pipelines, invisible VFX, sound design, and final master delivery.",
+          "A graduate of Toronto Metropolitan University (BFA Film Studies, '26) and founder of independent Toronto finishing studio <a href=\"https://mukpost.com\" target=\"_blank\" rel=\"noopener\">Muk Post</a>, his credits span commercial campaigns and institutional tributes for Active Worldwide, Sherwood Hockey, the Royal Ontario Museum (ROM Immortal Gala), the Griffin Poetry Prize, and the NHL Alumni Association alongside music videos and narrative cinema.",
+          "His narrative and experimental work has won Best Picture at the Toronto Reeljects Film Festival (<em>Cerberus</em>), screened through MDFF Selects at TIFF Bell Lightbox (<em>Last Night</em>), and been featured in <em>Cinema Scope</em>."
         ],
         facts: [
           {
@@ -202,25 +211,27 @@
               { label: "Colour Grading & Film Emulation" },
               { label: "Editorial & Finishing" },
               { label: "Sound Design, Foley & Mix" },
-              { label: "On-Set DIT & Workflow" },
+              { label: "Invisible VFX & Clean-Plate" },
               { label: "Custom Title & Motion Design" }
             ]
           },
           {
-            heading: "Additional Lanes",
+            heading: "On-Set & Systems",
             items: [
               { label: "Cinematography (DP)" },
-              { label: "Camera Dept (1st / 2nd AC)" },
-              { label: "16mm Film Pipeline" },
-              { label: "Festival & Broadcast QC" }
+              { label: "On-Set DIT & Data Workflow" },
+              { label: "Location Sound & ADR" },
+              { label: "Broadcast Motion Systems" },
+              { label: "16mm & Festival Mastering" }
             ]
           },
           {
-            heading: "Press & Selections",
+            heading: "Recognition & Commissions",
             items: [
+              { label: "Winner: Best Picture — Reeljects (Cerberus)" },
               { label: "TIFF Programming Lineup (MDFF)", href: "https://tiff.net/press/news/tiffs-july-2023-programming-lineup-announced", external: true },
-              { label: "MDFF Selects — Last Night", href: "https://mdff.ca/select/the-novelists-film/", external: true },
-              { label: "Cinema Scope Feature", href: "https://cinema-scope.com/cinema-scope-online/playtime-three-shorts-by-justin-tan-kyla-stone-and-jackson-mcmurdo/", external: true }
+              { label: "Cinema Scope Feature", href: "https://cinema-scope.com/cinema-scope-online/playtime-three-shorts-by-justin-tan-kyla-stone-and-jackson-mcmurdo/", external: true },
+              { label: "ROM Immortal Gala & Griffin Poetry Prize" }
             ]
           },
           {
@@ -236,170 +247,482 @@
       },
 
       projects: [
+        /* ==================================================================
+           01 / FLAGSHIP
+           ================================================================== */
         {
+          column: "flagship",
+          slug: "aw-its-never-enough-polo",
+          title: "A.W — \"It's Never Enough\" Polo",
+          kind: "Commercial · Dir. Mason Cline",
+          roles: "Edit, Colour Grading, VFX, Original Score, Foley & Mix",
+          year: "2026",
+          still: "../assets/images/jackson/aww-its-never-enough.jpg",
+          driveId: "1rGZ-O8Gw8Ga6qWtdh2Xn2nAbonwkKkb7",
+          focus: 0.34,
+          shade: [0.54, 0.72]
+        },
+        {
+          column: "flagship",
+          slug: "aw-black-friday-pop-up",
+          title: "A.W — Black Friday Pop-Up",
+          kind: "Commercial · Dir. Mason Cline",
+          roles: "Colour Grading, Sound & Mix",
+          year: "2026",
+          still: "../assets/images/jackson/aww-black-friday.jpg",
+          driveId: "1bLeilRbvP85E_CIjcMs46vwlS7mqmBAE",
+          focus: 0.34,
+          shade: [0.54, 0.72]
+        },
+        {
+          column: "flagship",
           slug: "sweartogod",
           title: "Donat Jackson — sweartogod!",
           kind: "Music Video · Dir. Mason Cline",
-          roles: "Edit, Colour Grading & Title Design",
+          roles: "Edit, VFX, Colour Grading & Title Design",
           year: "2026",
           still: "../assets/images/jackson/sweartogod.jpg",
           youtube: "a3y5_lFqbsE",
           focus: 0.35,
-          shade: [0.68, 0.56]
+          shade: [0.64, 0.72]
         },
         {
+          column: "flagship",
           slug: "needmoretime",
           title: "Donat Jackson — needmoretime!",
-          kind: "Music Video · Dir. Mason Cline & Jackson McMurdo",
-          roles: "Colour Grading, DIT, VFX, Sound & Title Design",
+          kind: "Music Video · Dir. Mason Cline",
+          roles: "Edit, Colour, VFX, DIT, Sound, Title & Credit Design",
           year: "2026",
           still: "../assets/images/jackson/needmoretime.jpg",
           youtube: "m3GzM8sJ_V8",
           focus: 0.42,
-          shade: [0.54, 0.62]
+          shade: [0.54, 0.72]
         },
         {
+          column: "flagship",
           slug: "spike",
           title: "SP!KE",
           kind: "Narrative Short · Dir. Maya Chariandy",
-          roles: "Cinematography (DP), Edit, Sound Design, Mix & DIT",
+          roles: "Cinematography (DP), Edit, Sound Design, Foley, Mix & DIT",
           year: "2026",
           still: "../assets/images/jackson/spike.jpg",
           videoUrl: "https://mukpost.com/portfolio-assets/videos/spike-1080p.mp4",
           focus: 0.38,
-          shade: [0.68, 0.66]
+          shade: [0.64, 0.74]
         },
         {
+          column: "flagship",
           slug: "insyt-360",
           title: "insyt. — 360°",
-          kind: "Music Video · Dir. Mason Cline & Jackson McMurdo",
-          roles: "Colour Grading, Co-Editor, Motion Titles & Sound",
+          kind: "Music Video · Dir. Mason Cline",
+          roles: "Colour Grading, Co-Edit, Motion & Title Design, Sound Design",
           year: "2026",
           still: "../assets/images/jackson/insyt-360.jpg",
           youtube: "CKdqD851gQ0",
           focus: 0.45,
-          shade: [0.44, 0.55]
+          shade: [0.48, 0.70]
         },
         {
+          column: "flagship",
           slug: "beer-league",
           title: "Lady Marge — Beer League",
-          kind: "Live Performance Film",
-          roles: "Colour Grading, Live Audio, Asst. Edit & Titling",
+          kind: "Live Performance Film · Dir. Declan McKenna",
+          roles: "Live Location Sound, Asst. Editor, Colour, Title Design & DIT",
           year: "2026",
           still: "../assets/images/jackson/beer-league.jpg",
           youtube: "zOgTcW_rOoQ",
           focus: 0.45,
-          shade: [0.48, 0.56]
+          shade: [0.50, 0.72]
         },
         {
-          slug: "between-friends-jam",
-          title: "Between Friends — JAM!",
-          kind: "Live Music Video",
-          roles: "Editing, Colour Grading, Motion Graphics & VFX",
-          year: "2025",
-          still: "../assets/images/jackson/between-friends-jam.jpg",
-          videoUrl: "https://mukpost.com/portfolio-assets/videos/between-friends-jam-1080p.mp4",
-          focus: 0.45,
-          shade: [0.54, 0.58]
-        },
-        {
-          slug: "hoop-dreams",
-          title: "I Am Because We Are — Hoop Dreams",
-          kind: "Documentary Short",
-          roles: "Documentary Editing, Colour Grading & Sound Mix",
-          year: "2025",
-          still: "../assets/images/jackson/hoop-dreams.jpg",
-          videoUrl: "https://mukpost.com/portfolio-assets/videos/hoop-dreams-doc-1080p.mp4",
-          focus: 0.42,
-          shade: [0.55, 0.62]
-        },
-        {
-          slug: "cerberus",
-          title: "Cerberus",
-          kind: "Narrative Short · Dir. Johnny Tsatsos",
-          roles: "Sound Design & Re-Recording Mix",
-          year: "2026",
-          still: "../assets/images/jackson/cerberus.jpg",
-          videoUrl: "https://mukpost.com/portfolio-assets/videos/cerberus-1080p.mp4",
-          focus: 0.45,
-          shade: [0.60, 0.60]
-        },
-        {
+          column: "flagship",
           slug: "last-night",
           title: "Last Night",
-          kind: "16mm Short · MDFF at TIFF",
-          roles: "Edit, 16mm Colour Grading, Sound Design & Mix",
+          kind: "16mm Bolex Short · MDFF Selects at TIFF",
+          roles: "Solo Filmmaker",
           year: "2023",
           still: "../assets/images/jackson/last-night.jpg",
           videoUrl: "https://mukpost.com/portfolio-assets/videos/last-night-1080p.mp4",
           focus: 0.38,
-          shade: [0.45, 0.56]
+          shade: [0.48, 0.70]
+        },
+
+        /* ==================================================================
+           02 / COMMERCIAL & DOC
+           ================================================================== */
+        {
+          column: "commercial",
+          slug: "rom-forces-of-nature",
+          title: "ROM Gala — Forces of Nature",
+          kind: "Gala Feature Documentary · ROM Governors",
+          roles: "4K VFX Clean-Plate, AI Roto, RX Restoration & Colour Match",
+          year: "2026",
+          still: "../assets/images/jackson/rom-forces-of-nature.jpg",
+          videoUrl: "../assets/videos/jackson/rom-forces-of-nature.mp4",
+          focus: 0.38,
+          shade: [0.54, 0.72]
         },
         {
-          slug: "holy-vexation",
-          title: "Holy Vexation",
-          kind: "16mm Short · Dir. Declan McKenna",
-          roles: "Sound Editor",
-          year: "2025",
-          still: "../assets/images/jackson/holy-vexation.jpg",
-          videoUrl: "https://mukpost.com/portfolio-assets/videos/holy-vexation-1080p.mp4",
+          column: "commercial",
+          slug: "sherwood-hockey",
+          title: "Sherwood Hockey — Bedard & Dupont",
+          kind: "Commercial Series · Plot Corp.",
+          roles: "Multicam Edit, Colour Grading, RX Dialogue Cleanup & Mix",
+          year: "2026",
+          still: "../assets/images/jackson/sherwood-hockey.jpg",
+          cueLabel: "In Post",
+          placeholderNote: "Sherwood Hockey: On The Road (4x :30s) — In Final Post-Production",
+          focus: 0.35,
+          shade: [0.52, 0.74]
+        },
+        {
+          column: "commercial",
+          slug: "griffin-poetry-prize",
+          title: "Griffin Poetry Prize — Raúl Zurita",
+          kind: "Lifetime Recognition Tribute Film",
+          roles: "Multi-Cam Edit, Compositing, Colour Grading, Sound & Titles",
+          year: "2026",
+          still: "../assets/images/jackson/griffin-poetry-prize.jpg",
+          cueLabel: "View still",
+          placeholderNote: "Griffin Poetry Prize — Raúl Zurita Tribute Film",
           focus: 0.45,
-          shade: [0.62, 0.72]
+          shade: [0.56, 0.74]
         },
         {
-          slug: "draft-night",
-          title: "Côté Ibis — Draft Night",
-          kind: "Narrative / Commercial · Dir. Mason Cline",
-          roles: "Sound Design, Mix & ADR",
+          column: "commercial",
+          slug: "hoop-dreams",
+          title: "I Am Because We Are — Hoop Dreams",
+          kind: "Documentary Short",
+          roles: "Co-Cinematography, Location Sound, Edit, Colour & Mix",
+          year: "2025",
+          still: "../assets/images/jackson/hoop-dreams.jpg",
+          videoUrl: "https://mukpost.com/portfolio-assets/videos/hoop-dreams-doc-1080p.mp4",
+          focus: 0.42,
+          shade: [0.55, 0.72]
+        },
+        {
+          column: "commercial",
+          slug: "nhl-alumni-paul-coffey",
+          title: "NHL Alumni — Paul Coffey",
+          kind: "Man of the Year Broadcast Special",
+          roles: "Cinematography, Location Sound, Editor & Post Finishing",
+          year: "2026",
+          still: "../assets/images/jackson/nhl-alumni-paul-coffey.jpg",
+          cueLabel: "View still",
+          placeholderNote: "NHL Alumni Association — Paul Coffey Man of the Year Special",
+          focus: 0.44,
+          shade: [0.54, 0.74]
+        },
+        {
+          column: "commercial",
+          slug: "bclutch-nhl-all-star",
+          title: "bCLUTCH — NHL All-Star & HHOF",
+          kind: "Sports Media & Podcast Series",
+          roles: "Multicam Production, Sound Recording, Producer, Edit & Post Sound",
+          year: "2025",
+          still: "../assets/images/jackson/bclutch-nhl-all-star.jpg",
+          cueLabel: "View still",
+          placeholderNote: "bCLUTCH Sports Media — NHL All-Star Weekend & Hockey Hall of Fame Tour",
+          focus: 0.40,
+          shade: [0.56, 0.74]
+        },
+        {
+          column: "commercial",
+          slug: "pwhl-media-day",
+          title: "PWHL Media Day",
+          kind: "Sports Media · National Post",
+          roles: "3-Cam Videography, Lighting, Audio & Data Delivery",
+          year: "2026",
+          still: "../assets/images/jackson/pwhl-media-day.jpg",
+          gallery: [
+            "../assets/images/jackson/galleries/pwhl/01.jpg",
+            "../assets/images/jackson/galleries/pwhl/02.jpg",
+            "../assets/images/jackson/galleries/pwhl/03.jpg",
+            "../assets/images/jackson/galleries/pwhl/04.jpg",
+            "../assets/images/jackson/galleries/pwhl/05.jpg",
+            "../assets/images/jackson/galleries/pwhl/06.jpg"
+          ],
+          focus: 0.38,
+          shade: [0.54, 0.74]
+        },
+        {
+          column: "commercial",
+          slug: "south-point-barbados",
+          title: "South Point Hotel — Barbados",
+          kind: "Hospitality Brand Campaign",
+          roles: "Producer, Cinematography, Lead Editor, Colour & Sound",
+          year: "2026",
+          still: "../assets/images/jackson/south-point-barbados.jpg",
+          videoUrl: "../assets/videos/jackson/south-point-barbados.mp4",
+          focus: 0.48,
+          shade: [0.54, 0.74]
+        },
+
+        /* ==================================================================
+           03 / SOUND & POST
+           ================================================================== */
+        {
+          column: "sound",
+          slug: "lady-marge-black-smoke",
+          title: "Lady Marge — Black Smoke",
+          kind: "Live Performance · w/ Declan McKenna",
+          roles: "Co-Producer, Cinematography & Full Post-Production",
+          year: "2026",
+          still: "../assets/images/jackson/lady-marge-black-smoke.jpg",
+          youtube: "T5aaxCsCRVA",
+          focus: 0.40,
+          shade: [0.52, 0.72]
+        },
+        {
+          column: "sound",
+          slug: "cerberus",
+          title: "Cerberus",
+          kind: "Narrative Short · Dir. Johnny Tsatsos",
+          roles: "Sound Design & Re-Recording Mix · Best Picture (Reeljects)",
+          year: "2026",
+          still: "../assets/images/jackson/cerberus.jpg",
+          videoUrl: "https://mukpost.com/portfolio-assets/videos/cerberus-1080p.mp4",
+          focus: 0.38,
+          shade: [0.56, 0.74]
+        },
+        {
+          column: "sound",
+          slug: "cote-ibis-draft-day",
+          title: "Côté Ibis — Draft Day (New Era)",
+          kind: "Commercial / Spec · Dir. Mason Cline",
+          roles: "Sound Mixing & ADR Recording",
           year: "2025",
           still: "../assets/images/jackson/draft-night.jpg",
           videoUrl: "https://mukpost.com/portfolio-assets/videos/draft-night.mp4",
-          focus: 0.45,
-          shade: [0.48, 0.55]
+          focus: 0.42,
+          shade: [0.48, 0.70]
         },
         {
+          column: "sound",
+          slug: "holy-vexation",
+          title: "Holy Vexation",
+          kind: "16mm Short · Dir. Declan McKenna",
+          roles: "Full Sound Post (Design, Edit & Mix)",
+          year: "2025",
+          still: "../assets/images/jackson/holy-vexation.jpg",
+          videoUrl: "https://mukpost.com/portfolio-assets/videos/holy-vexation-1080p.mp4",
+          focus: 0.42,
+          shade: [0.58, 0.74]
+        },
+        {
+          column: "sound",
           slug: "insyt-toll",
           title: "insyt. — Toll",
-          kind: "Music Video · Dir. Mason Cline & Jackson McMurdo",
+          kind: "Music Video · Dir. Mason Cline",
           roles: "VFX, Colour Grading, Co-Editor, Title & Sound Design",
           year: "2026",
           still: "../assets/images/jackson/insyt-toll.jpg",
           youtube: "chQBG5lTCnM",
-          focus: 0.45,
-          shade: [0.68, 0.72]
-        },
-        {
-          slug: "kai-banks-maze",
-          title: "Kai Banks — Maze",
-          kind: "Music Video · Dir. Mason Cline",
-          roles: "Title Card Design",
-          year: "2025",
-          still: "../assets/images/jackson/kai-banks-maze.jpg",
-          videoUrl: "https://mukpost.com/portfolio-assets/videos/kai-banks-maze-1080p.mp4",
-          focus: 0.48,
-          shade: [0.56, 0.59]
-        },
-        {
-          slug: "insyt-heal",
-          title: "insyt. — Heal",
-          kind: "Music Video · Dir. Mason Cline",
-          roles: "Custom Title Card Design",
-          year: "2026",
-          still: "../assets/images/jackson/insyt-heal.jpg",
-          youtube: "2i1VwJyLIs0",
-          focus: 0.45,
-          shade: [0.42, 0.52]
-        },
-        {
-          slug: "insyt-puppet-strings",
-          title: "insyt. — Puppet Strings",
-          kind: "Music Video · Dir. Mason Cline",
-          roles: "Title Design",
-          year: "2025",
-          still: "../assets/images/jackson/insyt-puppet-strings.jpg",
-          youtube: "6GvYSWZT93s",
           focus: 0.42,
-          shade: [0.66, 0.66]
+          shade: [0.56, 0.74]
+        },
+
+        /* ==================================================================
+           04 / LIVE VISUALS & DESIGN
+           ================================================================== */
+        {
+          column: "live",
+          slug: "between-friends-jam",
+          title: "Between Friends — JAM!",
+          kind: "Solo Spec Live Music Video",
+          roles: "Solo Shoot, Edit, Colour, Motion Graphics & VFX",
+          year: "2025",
+          still: "../assets/images/jackson/between-friends-jam.jpg",
+          videoUrl: "https://mukpost.com/portfolio-assets/videos/between-friends-jam-1080p.mp4",
+          focus: 0.44,
+          shade: [0.54, 0.72]
+        },
+        {
+          column: "live",
+          slug: "pluko-live",
+          title: "pluko — Live Visual",
+          kind: "Solo Concert Edit",
+          roles: "Solo Shoot, Edit & Colour",
+          year: "2025",
+          still: "../assets/images/jackson/pluko-live.jpg",
+          videoUrl: "../assets/videos/jackson/pluko-live.mp4",
+          focus: 0.45,
+          shade: [0.54, 0.74]
+        },
+        {
+          column: "live",
+          slug: "mkgee-live",
+          title: "Mk.gee — Live Visual",
+          kind: "Solo Concert Edit",
+          roles: "Solo Shoot, Edit & Colour",
+          year: "2025",
+          still: "../assets/images/jackson/mkgee-live.jpg",
+          videoUrl: "../assets/videos/jackson/mkgee-live.mp4",
+          focus: 0.42,
+          shade: [0.54, 0.74]
+        },
+        {
+          column: "live",
+          slug: "glaive-live",
+          title: "Glaive — Live Visual",
+          kind: "Solo Concert Edit",
+          roles: "Solo Shoot, Edit & Colour",
+          year: "2025",
+          still: "../assets/images/jackson/glaive-live.jpg",
+          videoUrl: "../assets/videos/jackson/glaive-live.mp4",
+          focus: 0.40,
+          shade: [0.54, 0.74]
+        },
+        {
+          column: "live",
+          slug: "montell-fish-live",
+          title: "Montell Fish — Live Visual",
+          kind: "Live Concert Photography & Visuals",
+          roles: "Solo Shoot & Colour",
+          year: "2024",
+          still: "../assets/images/jackson/montell-fish-live.jpg",
+          gallery: [
+            "../assets/images/jackson/galleries/montell-fish/01.jpg",
+            "../assets/images/jackson/galleries/montell-fish/02.jpg",
+            "../assets/images/jackson/galleries/montell-fish/03.jpg",
+            "../assets/images/jackson/galleries/montell-fish/04.jpg",
+            "../assets/images/jackson/galleries/montell-fish/05.jpg",
+            "../assets/images/jackson/galleries/montell-fish/06.jpg",
+            "../assets/images/jackson/galleries/montell-fish/07.jpg",
+            "../assets/images/jackson/galleries/montell-fish/08.jpg",
+            "../assets/images/jackson/galleries/montell-fish/09.jpg"
+          ],
+          focus: 0.40,
+          shade: [0.54, 0.74]
+        },
+        {
+          column: "live",
+          slug: "chanel-beads-live",
+          title: "Chanel Beads — Live Visual",
+          kind: "Solo Concert Edit · Montreal",
+          roles: "Solo Shoot, Edit & Colour",
+          year: "2025",
+          still: "../assets/images/jackson/chanel-beads-live.jpg",
+          videoUrl: "../assets/videos/jackson/chanel-beads-live.mp4",
+          focus: 0.42,
+          shade: [0.52, 0.74]
+        },
+        {
+          column: "live",
+          slug: "title-motion-typography",
+          title: "Title & Motion Typography",
+          kind: "Design Series · Maze, Heal, Puppet Strings, needmoretime!, 360°",
+          roles: "Custom Title Cards, Calligraphy & Motion Credits",
+          year: "2026",
+          still: "../assets/images/jackson/title-motion-typography.jpg",
+          gallery: [
+            "../assets/images/jackson/galleries/titles/01.jpg",
+            "../assets/images/jackson/galleries/titles/02.jpg",
+            "../assets/images/jackson/galleries/titles/03.jpg",
+            "../assets/images/jackson/galleries/titles/04.jpg",
+            "../assets/images/jackson/galleries/titles/05.jpg",
+            "../assets/images/jackson/galleries/titles/06.jpg",
+            "../assets/images/jackson/galleries/titles/07.jpg",
+            "../assets/images/jackson/galleries/titles/08.jpg",
+            "../assets/images/jackson/galleries/titles/09.jpg",
+            "../assets/images/jackson/galleries/titles/10.jpg"
+          ],
+          focus: 0.48,
+          shade: [0.60, 0.76]
+        },
+        {
+          column: "live",
+          slug: "selected-colour-stills",
+          title: "Selected Colour Stills",
+          kind: "Lookbook · DaVinci Wide Gamut & Film Print Emulation",
+          roles: "Lead Colourist",
+          year: "2026",
+          still: "../assets/images/jackson/selected-colour-stills.jpg",
+          gallery: [
+            "../assets/images/jackson/galleries/colour/01.jpg",
+            "../assets/images/jackson/galleries/colour/02.jpg",
+            "../assets/images/jackson/galleries/colour/03.jpg",
+            "../assets/images/jackson/galleries/colour/04.jpg",
+            "../assets/images/jackson/galleries/colour/05.jpg",
+            "../assets/images/jackson/galleries/colour/06.jpg",
+            "../assets/images/jackson/galleries/colour/07.jpg",
+            "../assets/images/jackson/galleries/colour/08.jpg",
+            "../assets/images/jackson/galleries/colour/09.jpg",
+            "../assets/images/jackson/galleries/colour/10.jpg",
+            "../assets/images/jackson/galleries/colour/11.jpg",
+            "../assets/images/jackson/galleries/colour/12.jpg",
+            "../assets/images/jackson/galleries/colour/13.jpg",
+            "../assets/images/jackson/galleries/colour/14.jpg",
+            "../assets/images/jackson/galleries/colour/15.jpg",
+            "../assets/images/jackson/galleries/colour/16.jpg",
+            "../assets/images/jackson/galleries/colour/17.jpg",
+            "../assets/images/jackson/galleries/colour/18.jpg"
+          ],
+          focus: 0.48,
+          shade: [0.60, 0.76]
+        },
+        {
+          column: "live",
+          slug: "cover-and-key-art",
+          title: "Cover & Key Art",
+          kind: "Design Series · Single Covers & Theatrical Posters",
+          roles: "Graphic Design & Typography",
+          year: "2026",
+          still: "../assets/images/jackson/cover-and-key-art.jpg",
+          gallery: [
+            "../assets/images/jackson/galleries/covers/01.jpg",
+            "../assets/images/jackson/galleries/covers/02.jpg",
+            "../assets/images/jackson/galleries/covers/03.jpg",
+            "../assets/images/jackson/galleries/covers/04.jpg",
+            "../assets/images/jackson/galleries/covers/05.jpg",
+            "../assets/images/jackson/galleries/covers/06.jpg",
+            "../assets/images/jackson/galleries/covers/07.jpg",
+            "../assets/images/jackson/galleries/covers/08.jpg"
+          ],
+          focus: 0.48,
+          shade: [0.58, 0.76]
+        },
+        {
+          column: "live",
+          slug: "colorpro-2026",
+          title: "ColorPro '26 — Log vs. Grade",
+          kind: "Colour Science Breakdown · 6-Timeline DWG PowerGrade Suite",
+          roles: "Colourist & Pipeline Architect",
+          year: "2026",
+          still: "../assets/images/jackson/colorpro-2026.jpg",
+          gallery: [
+            "../assets/images/jackson/galleries/colorpro/01.jpg",
+            "../assets/images/jackson/galleries/colorpro/02.jpg",
+            "../assets/images/jackson/galleries/colorpro/03.jpg",
+            "../assets/images/jackson/galleries/colorpro/04.jpg",
+            "../assets/images/jackson/galleries/colorpro/05.jpg",
+            "../assets/images/jackson/galleries/colorpro/06.jpg",
+            "../assets/images/jackson/galleries/colorpro/07.jpg",
+            "../assets/images/jackson/galleries/colorpro/08.jpg"
+          ],
+          focus: 0.45,
+          shade: [0.58, 0.74]
+        },
+        {
+          column: "live",
+          slug: "hockey-psychology-sdpn",
+          title: "Hockey Psychology & SDPN Studio",
+          kind: "Broadcast Motion Systems · Leafs & LFR20 Live Graphics",
+          roles: "Motion Systems Design & Broadcast Tooling",
+          year: "2026",
+          still: "../assets/images/jackson/hockey-psychology-sdpn.jpg",
+          gallery: [
+            "../assets/images/jackson/galleries/broadcast-systems/01.jpg",
+            "../assets/images/jackson/galleries/broadcast-systems/02.jpg",
+            "../assets/images/jackson/galleries/broadcast-systems/03.jpg",
+            "../assets/images/jackson/galleries/broadcast-systems/04.jpg",
+            "../assets/images/jackson/galleries/broadcast-systems/05.jpg",
+            "../assets/images/jackson/galleries/broadcast-systems/06.jpg",
+            "../assets/images/jackson/galleries/broadcast-systems/07.jpg",
+            "../assets/images/jackson/galleries/broadcast-systems/08.jpg"
+          ],
+          focus: 0.45,
+          shade: [0.56, 0.74]
         }
       ]
     };

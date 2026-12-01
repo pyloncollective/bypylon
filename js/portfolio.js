@@ -335,42 +335,157 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMastName);
   fitMastName();
 
-  // Render Bottom-Left Programme List
-  listEl.innerHTML = projects
-    .map(
-      (p, i) => `
-      <li>
-        <a class="programme-row" href="#/${esc(p.slug)}" data-index="${i}" style="transition-delay: ${state.opening ? i * 28 : 0}ms">
-          <i>${pad(i + 1)}</i>
-          <span>${esc(p.title)}</span>
-        </a>
-      </li>`
-    )
-    .join('');
+  // Render Programme List (Single List or Multi-Column Discipline Matrix)
+  const programmeEl = $('#programme');
+  const hasColumns = Array.isArray(DATA.columns) && DATA.columns.length > 0;
+  let cueTitleEl = null;
+  let colEls = [];
+  let tabEls = [];
+  const projColMap = new Map(); // globalIdx -> { colIdx, localNo }
 
-  const rows = $$('.programme-row', listEl);
+  if (hasColumns && programmeEl) {
+    programmeEl.classList.add('programme--columns');
+    cueEl.classList.add('cue--columns');
+    listEl.hidden = true;
 
-  // Render Information Index Table
-  const actionLabelFor = (p) => {
-    if (Array.isArray(p.gallery) && p.gallery.length) return 'View series';
-    if (p.externalUrl) return p.externalCueLabel || 'View feature';
-    return 'Watch film';
-  };
+    cueTitleEl = document.createElement('p');
+    cueTitleEl.className = 'cue__title';
+    cueTitleEl.id = 'cueTitle';
+    cueEl.insertBefore(cueTitleEl, cueKind);
 
-  if (indexListEl) {
-    indexListEl.innerHTML = projects
+    const colsWrap = document.createElement('div');
+    colsWrap.className = 'programme-cols';
+    colsWrap.id = 'programmeCols';
+
+    const tabsWrap = document.createElement('div');
+    tabsWrap.className = 'programme-tabs';
+    tabsWrap.id = 'programmeTabs';
+
+    DATA.columns.forEach((col, colIdx) => {
+      const colProjects = projects
+        .map((p, globalIdx) => ({ p, globalIdx }))
+        .filter(({ p }) => p.column === col.key);
+
+      colProjects.forEach(({ globalIdx }, localIdx) => {
+        projColMap.set(globalIdx, { colIdx, localNo: localIdx + 1 });
+      });
+
+      const colNum = col.num || pad(colIdx + 1);
+      const tabBtn = document.createElement('button');
+      tabBtn.type = 'button';
+      tabBtn.className = 'programme-tab' + (colIdx === 0 ? ' is-active' : '');
+      tabBtn.dataset.colTab = String(colIdx);
+      tabBtn.innerHTML = `<i>${esc(colNum)}</i>${esc(col.shortTitle || col.title)}`;
+      tabBtn.addEventListener('click', () => {
+        setActiveMobileCol(colIdx);
+        if (colProjects.length) selectIndex(colProjects[0].globalIdx);
+      });
+      tabsWrap.appendChild(tabBtn);
+
+      const colDiv = document.createElement('div');
+      colDiv.className =
+        'programme-col' +
+        (colIdx === 0 ? ' programme-col--primary is-tab-active' : '');
+      colDiv.dataset.col = String(colIdx);
+      colDiv.innerHTML = `
+        <p class="programme-col__head"><i>${esc(colNum)}</i><span>/ ${esc(col.title)}</span></p>
+        <ol class="programme-col__list" aria-label="${esc(col.title)}">
+          ${colProjects
+            .map(
+              ({ p, globalIdx }, localIdx) => `
+              <li>
+                <a class="programme-row" href="#/${esc(p.slug)}" data-index="${globalIdx}" style="transition-delay: ${state.opening ? (colIdx * 4 + localIdx) * 22 : 0}ms">
+                  <i>${pad(localIdx + 1)}</i>
+                  <span>${esc(p.title)}</span>
+                </a>
+              </li>`
+            )
+            .join('')}
+        </ol>`;
+      colsWrap.appendChild(colDiv);
+    });
+
+    programmeEl.insertBefore(colsWrap, cueEl);
+    programmeEl.insertBefore(tabsWrap, cueEl);
+
+    colEls = $$('.programme-col', colsWrap);
+    tabEls = $$('.programme-tab', tabsWrap);
+
+    colsWrap.addEventListener('pointerenter', () => { state.overList = true; });
+    colsWrap.addEventListener('pointerleave', () => { state.overList = false; });
+  } else {
+    listEl.innerHTML = projects
       .map(
         (p, i) => `
         <li>
-          <a href="#/${esc(p.slug)}">
-            <span class="index-list__title"><i>${pad(i + 1)}</i><span>${esc(p.title)}</span></span>
-            <span class="index-list__kind">${esc(p.kind)}${p.year ? ` (${esc(p.year)})` : ''}</span>
-            <span class="index-list__roles">${esc(p.roles)}</span>
-            <span class="index-list__watch">${esc(actionLabelFor(p))} &rarr;</span>
+          <a class="programme-row" href="#/${esc(p.slug)}" data-index="${i}" style="transition-delay: ${state.opening ? i * 28 : 0}ms">
+            <i>${pad(i + 1)}</i>
+            <span>${esc(p.title)}</span>
           </a>
         </li>`
       )
       .join('');
+  }
+
+  function setActiveMobileCol(colIdx) {
+    colEls.forEach((c, k) => c.classList.toggle('is-tab-active', k === colIdx));
+    tabEls.forEach((t, k) => t.classList.toggle('is-active', k === colIdx));
+  }
+
+  const rowsByIdx = new Array(N);
+  $$('.programme-row', programmeEl || document).forEach((r) => {
+    const idx = Number(r.dataset.index);
+    if (!Number.isNaN(idx)) rowsByIdx[idx] = r;
+  });
+  const rows = rowsByIdx;
+
+  // Render Information Index Table
+  const actionLabelFor = (p) => {
+    if (p.cueLabel) return p.cueLabel;
+    if (Array.isArray(p.gallery) && p.gallery.length) return 'View series';
+    if (p.externalUrl) return p.externalCueLabel || 'View feature';
+    if (!p.youtube && !p.vimeo && !p.driveId && !p.videoUrl && !p.instagramUrl) return 'View still';
+    return 'Watch film';
+  };
+
+  if (indexListEl) {
+    if (hasColumns) {
+      indexListEl.innerHTML = DATA.columns
+        .map((col, colIdx) => {
+          const colNum = col.num || pad(colIdx + 1);
+          const groupRows = projects
+            .map((p, i) => ({ p, i }))
+            .filter(({ p }) => p.column === col.key)
+            .map(
+              ({ p }, localIdx) => `
+              <li>
+                <a href="#/${esc(p.slug)}">
+                  <span class="index-list__title"><i>${pad(localIdx + 1)}</i><span>${esc(p.title)}</span></span>
+                  <span class="index-list__kind">${esc(p.kind)}${p.year ? ` (${esc(p.year)})` : ''}</span>
+                  <span class="index-list__roles">${esc(p.roles)}</span>
+                  <span class="index-list__watch">${esc(actionLabelFor(p))} &rarr;</span>
+                </a>
+              </li>`
+            )
+            .join('');
+          return `<li class="index-group-head">${esc(colNum)} / ${esc(col.title)}</li>${groupRows}`;
+        })
+        .join('');
+    } else {
+      indexListEl.innerHTML = projects
+        .map(
+          (p, i) => `
+          <li>
+            <a href="#/${esc(p.slug)}">
+              <span class="index-list__title"><i>${pad(i + 1)}</i><span>${esc(p.title)}</span></span>
+              <span class="index-list__kind">${esc(p.kind)}${p.year ? ` (${esc(p.year)})` : ''}</span>
+              <span class="index-list__roles">${esc(p.roles)}</span>
+              <span class="index-list__watch">${esc(actionLabelFor(p))} &rarr;</span>
+            </a>
+          </li>`
+        )
+        .join('');
+    }
   }
 
   // Render Biography & Facts if provided in DATA.info
@@ -620,14 +735,25 @@
     if (rows[i]) {
       rows[i].scrollIntoView({ block: 'nearest' });
     }
-    if (wasOff) cueEl.classList.add('is-instant');
-    cueEl.style.setProperty('--i', String(i));
-    if (rows[i] && listEl) {
-      cueEl.style.setProperty('--cue-y', `${rows[i].offsetTop - listEl.scrollTop}px`);
-    }
-    if (wasOff) {
-      void cueEl.offsetHeight;
-      cueEl.classList.remove('is-instant');
+
+    if (hasColumns) {
+      const meta = projColMap.get(i);
+      colEls.forEach((c, k) => c.classList.toggle('is-col-active', Boolean(meta && meta.colIdx === k)));
+      if (meta) setActiveMobileCol(meta.colIdx);
+      if (cueTitleEl) {
+        const dispNo = meta ? pad(meta.localNo) : pad(i + 1);
+        cueTitleEl.innerHTML = `<i>${dispNo}</i><span>${esc(proj.title)}</span>`;
+      }
+    } else {
+      if (wasOff) cueEl.classList.add('is-instant');
+      cueEl.style.setProperty('--i', String(i));
+      if (rows[i] && listEl) {
+        cueEl.style.setProperty('--cue-y', `${rows[i].offsetTop - listEl.scrollTop}px`);
+      }
+      if (wasOff) {
+        void cueEl.offsetHeight;
+        cueEl.classList.remove('is-instant');
+      }
     }
 
     const actLbl = actionLabelFor(proj);
@@ -784,6 +910,10 @@
     (e) => {
       markTouch();
       if (state.view !== 'home') return;
+      const colScroll = e.target.closest('.programme-col__list');
+      if (colScroll && colScroll.scrollHeight > colScroll.clientHeight + 2) {
+        return;
+      }
       e.preventDefault();
       if (state.opening) return;
       const t = now();
