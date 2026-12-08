@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PYLON — Intro loader
+   PYLON — Intro loader & Hero controller
    Timing reverse-engineered from paragonproductions.co screen rec (60fps):
      first logo fades in + holds ~0.9s
      rapid hard-cut flash, ~1 logo every 80–120ms
@@ -29,8 +29,12 @@
   const replayBtn = document.getElementById('replayBtn');
   const navHeader = document.querySelector('.nav');
   const heroSection = document.getElementById('top');
+  const heroVideo = document.getElementById('heroVideo');
+  const mobileReelMq = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
 
+  let navRaf = 0;
   function syncNavVisibility() {
+    navRaf = 0;
     if (!navHeader || !heroSection) return;
     if (document.body.classList.contains('is-loading')) {
       navHeader.classList.remove('is-visible');
@@ -40,30 +44,35 @@
     navHeader.classList.toggle('is-visible', pastReel);
   }
 
-  window.addEventListener('scroll', syncNavVisibility, { passive: true });
-  window.addEventListener('resize', syncNavVisibility, { passive: true });
-  const heroVideo = document.getElementById('heroVideo');
-  const mobileReelMq = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
+  function scheduleNavSync() {
+    if (!navRaf) navRaf = requestAnimationFrame(syncNavVisibility);
+  }
 
-  function syncHeroReelVariant(forceReloadOnSwap = false) {
-    if (!heroVideo) return;
+  window.addEventListener('scroll', scheduleNavSync, { passive: true });
+  window.addEventListener('resize', scheduleNavSync, { passive: true });
+
+  function getWantedHeroMedia() {
     const isMobile = mobileReelMq.matches;
-    const wantPoster = isMobile
-      ? heroVideo.dataset.mobilePoster
-      : heroVideo.dataset.desktopPoster;
-    const wantSrc = isMobile
-      ? heroVideo.dataset.mobileSrc
-      : heroVideo.dataset.desktopSrc;
+    return {
+      wantPoster: isMobile ? heroVideo.dataset.mobilePoster : heroVideo.dataset.desktopPoster,
+      wantSrc: isMobile ? heroVideo.dataset.mobileSrc : heroVideo.dataset.desktopSrc,
+    };
+  }
 
+  function ensureHeroSourceLoaded(autoStart = false) {
+    if (!heroVideo) return;
+    const { wantPoster, wantSrc } = getWantedHeroMedia();
     if (wantPoster && heroVideo.getAttribute('poster') !== wantPoster) {
       heroVideo.setAttribute('poster', wantPoster);
     }
-    if (forceReloadOnSwap && wantSrc) {
-      const cur = heroVideo.currentSrc || heroVideo.getAttribute('src') || '';
-      if (!cur.endsWith(wantSrc)) {
-        const savedTime = heroVideo.currentTime || 0;
-        heroVideo.src = wantSrc;
-        heroVideo.load();
+    if (!wantSrc) return;
+    const cur = heroVideo.currentSrc || heroVideo.getAttribute('src') || '';
+    if (!cur.endsWith(wantSrc)) {
+      const savedTime = heroVideo.currentTime || 0;
+      heroVideo.preload = 'auto';
+      heroVideo.src = wantSrc;
+      heroVideo.load();
+      if (autoStart) {
         heroVideo.addEventListener('loadedmetadata', () => {
           try {
             if (savedTime > 0 && savedTime < heroVideo.duration) {
@@ -73,42 +82,72 @@
           startHeroReel(false);
         }, { once: true });
       }
+    } else if (autoStart) {
+      startHeroReel(false);
     }
   }
 
-  syncHeroReelVariant(false);
+  if (heroVideo) {
+    const { wantPoster } = getWantedHeroMedia();
+    if (wantPoster && heroVideo.getAttribute('poster') !== wantPoster) {
+      heroVideo.setAttribute('poster', wantPoster);
+    }
+  }
+
   if (typeof mobileReelMq.addEventListener === 'function') {
-    mobileReelMq.addEventListener('change', () => syncHeroReelVariant(true));
+    mobileReelMq.addEventListener('change', () => {
+      const playing = !document.body.classList.contains('is-loading');
+      ensureHeroSourceLoaded(playing);
+    });
   }
 
   function startHeroReel(fromTop = false) {
     if (!heroVideo || typeof heroVideo.play !== 'function') return;
-    syncHeroReelVariant(false);
+    ensureHeroSourceLoaded(false);
     heroVideo.muted = true;
     heroVideo.defaultMuted = true;
     heroVideo.playsInline = true;
-    if (fromTop) {
+    if (fromTop && heroVideo.currentTime > 0.05) {
       try { heroVideo.currentTime = 0; } catch (_) {}
     }
     const p = heroVideo.play();
     if (p && typeof p.catch === 'function') p.catch(() => {});
   }
 
-  // Order = order in <template>. First = original, last = .is-final.
-  const logos = Array.from(library.querySelectorAll('.logo'));
+  // Pre-mount all intro logos once into stage (lazily, so ?skip/#roster makes 0 SVG requests)
+  let stageLogos = null;
+  function ensureStageLogos() {
+    if (stageLogos) return stageLogos;
+    stageLogos = Array.from(library.querySelectorAll('.logo')).map((node) => {
+      const clone = node.cloneNode(true);
+      stage.appendChild(clone);
+      return clone;
+    });
+    return stageLogos;
+  }
+
+  let activeLogo = null;
+  function showIndex(idx, fade = false) {
+    const logos = ensureStageLogos();
+    if (activeLogo) {
+      activeLogo.classList.remove('is-shown', 'fade-in');
+    }
+    const next = logos[idx];
+    if (!next) return;
+    if (fade) next.classList.add('fade-in');
+    next.classList.add('is-shown');
+    activeLogo = next;
+  }
 
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   let runId = 0;
 
-  function show(node, fade = false) {
-    const el = node.cloneNode(true);
-    if (fade) el.classList.add('fade-in');
-    stage.replaceChildren(el);
-  }
-
   function reset() {
     stage.className = 'intro-stage';
-    stage.replaceChildren();
+    if (activeLogo) {
+      activeLogo.classList.remove('is-shown', 'fade-in');
+      activeLogo = null;
+    }
     curtain.classList.remove('is-up');
     intro.classList.remove('is-done');
     site.classList.remove('is-in');
@@ -124,18 +163,22 @@
 
     await wait(TIMING.preRoll); if (!alive()) return;
 
-    // 1. Original logo
-    show(logos[0], true);
+    // 1. Original logo (start warming hero video paused in background once intro is underway)
+    showIndex(0, true);
+    setTimeout(() => {
+      if (alive()) ensureHeroSourceLoaded(false);
+    }, 220);
     await wait(TIMING.firstHold); if (!alive()) return;
 
-    // 2. Rapid flash through mockups
+    // 2. Rapid flash through mockups (locked to frame clock so cuts never bunch up)
+    const logos = ensureStageLogos();
     for (let i = 1; i < logos.length - 1; i++) {
-      show(logos[i]);
+      showIndex(i, false);
       await wait(TIMING.flash); if (!alive()) return;
     }
 
     // 3. Land on final
-    show(logos[logos.length - 1]);
+    showIndex(logos.length - 1, false);
     await wait(TIMING.finalHold); if (!alive()) return;
 
     // 4. Background ramp to white
@@ -149,7 +192,7 @@
     curtain.classList.add('is-up');
     await wait(TIMING.curtain + TIMING.blackHold); if (!alive()) return;
 
-    // 6. Reveal site & start hero reel cleanly from frame 0
+    // 6. Reveal site & play pre-buffered hero reel
     startHeroReel(true);
     intro.classList.add('is-done');
     document.body.classList.remove('is-loading');
@@ -166,7 +209,6 @@
     intro.classList.add('is-done');
     document.body.classList.remove('is-loading');
     site.classList.add('is-in');
-    // honour #section deep links (body was overflow:hidden during load)
     const target = location.hash && document.querySelector(location.hash);
     if (target) target.scrollIntoView();
     syncNavVisibility();
@@ -177,34 +219,38 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shouldSkip = params.has('skip') || params.has('role') || Boolean(location.hash) || reduced;
 
-  // Preload & decode the SVG vector marks so every 110ms cut is instant.
+  // Decode mounted stage SVG images directly so bitmaps stay hot in compositor memory
   const preloadLogos = () => {
     if (shouldSkip) return Promise.resolve();
-    const srcs = logos
-      .map((node) => node.querySelector('img')?.getAttribute('src'))
-      .filter(Boolean);
-    const jobs = srcs.map((src) => new Promise((resolve) => {
-      const im = new Image();
-      im.onload = () => (im.decode ? im.decode().catch(() => {}).finally(resolve) : resolve());
-      im.onerror = resolve;
-      im.src = src;
-    }));
-    return Promise.race([Promise.all(jobs), wait(1200)]);
+    const logos = ensureStageLogos();
+    const jobs = logos.map((node) => {
+      const im = node.querySelector('img');
+      if (!im) return Promise.resolve();
+      if (im.decode) return im.decode().catch(() => {});
+      if (im.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        im.addEventListener('load', resolve, { once: true });
+        im.addEventListener('error', resolve, { once: true });
+      });
+    });
+    return Promise.race([Promise.all(jobs), wait(900)]);
   };
 
-  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  const fontsReady = document.fonts
+    ? Promise.race([document.fonts.ready, wait(600)])
+    : Promise.resolve();
 
-  Promise.all([fontsReady, preloadLogos()]).then(() => {
-    if (intro.classList.contains('is-done')) return; // already tapped to skip
-    if (shouldSkip) skip();
-    else play();
-  });
+  if (shouldSkip) {
+    skip();
+  } else {
+    Promise.all([fontsReady, preloadLogos()]).then(() => {
+      if (intro.classList.contains('is-done')) return;
+      play();
+    });
+  }
 
   if (replayBtn) replayBtn.addEventListener('click', play);
 
-  // Tap / click anywhere during the intro to skip it. Uses 'click' (fires
-  // after the full tap) on the intro overlay itself, so the tap can never
-  // fall through and activate a link on the site underneath.
   intro.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -229,10 +275,8 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach((s) => io.observe(s));
-    // clear highlight when back on the hero
-    const hero = document.getElementById('top');
-    if (hero) new IntersectionObserver(([en]) => {
+    if (heroSection) new IntersectionObserver(([en]) => {
       if (en.isIntersecting) navLinks.forEach((a) => a.classList.remove('is-active'));
-    }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+    }, { rootMargin: '-45% 0px -50% 0px' }).observe(heroSection);
   }
 })();

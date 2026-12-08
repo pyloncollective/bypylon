@@ -626,12 +626,17 @@
       el.style.setProperty('--fy', String(item.focus));
     }
 
-    if (item.still) {
+    const plateStill =
+      item.still ||
+      (DATA.landing && DATA.landing.still) ||
+      '../assets/images/pylon-hero-reel-poster.jpg';
+
+    if (plateStill) {
       const soft = new Image();
       soft.className = 'plate__soft';
       soft.alt = '';
       soft.decoding = 'async';
-      soft.src = item.still;
+      soft.src = plateStill;
       el.appendChild(soft);
 
       const still = new Image();
@@ -641,15 +646,17 @@
       still.onload = () => {
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-still')));
       };
-      still.src = item.still;
+      still.src = plateStill;
       el.appendChild(still);
     }
 
     let readyPromise = Promise.resolve();
-    if (item.previewMp4 && !reduce) {
+    const useMobileReel = window.matchMedia('(max-width: 760px)').matches;
+    const mp4Src = (useMobileReel && item.previewMobileMp4) ? item.previewMobileMp4 : item.previewMp4;
+    if (mp4Src && !reduce) {
       const vid = document.createElement('video');
       vid.className = 'plate__video';
-      vid.src = item.previewMp4;
+      vid.src = mp4Src;
       vid.muted = true;
       vid.loop = true;
       vid.playsInline = true;
@@ -657,16 +664,19 @@
       vid.preload = 'auto';
       vid.setAttribute('muted', '');
       vid.setAttribute('playsinline', '');
-      if (item.still) vid.poster = item.still;
+      if (plateStill) vid.poster = plateStill;
 
       readyPromise = new Promise((resolve) => {
         const onPlay = () => {
           el.classList.add('is-playing');
           resolve();
         };
+        const tryPlay = () => vid.play().catch(() => resolve());
         vid.addEventListener('playing', onPlay, { once: true });
-        vid.addEventListener('loadeddata', () => vid.play().catch(() => resolve()), { once: true });
+        vid.addEventListener('loadeddata', tryPlay, { once: true });
+        vid.addEventListener('canplay', tryPlay, { once: true });
         vid.addEventListener('error', () => resolve(), { once: true });
+        if (vid.readyState >= 2) tryPlay();
         setTimeout(resolve, 2000);
       });
 
@@ -1080,9 +1090,10 @@
           </div>
         </div>`;
     } else {
+      const phStill = proj.still || (DATA.landing && DATA.landing.still) || '../assets/images/pylon-hero-reel-poster.jpg';
       filmFrame.innerHTML = `
         <div class="film__placeholder">
-          ${proj.still ? `<img src="${esc(proj.still)}" alt="">` : ''}
+          ${phStill ? `<img src="${esc(phStill)}" alt="">` : ''}
           <div class="film__placeholder-copy">
             <strong>${esc(proj.placeholderNote || 'Selected Reel & Project Cut — Coming Soon')}</strong>
             <span>${esc(DATA.name)} &middot; Pylon Pictures</span>

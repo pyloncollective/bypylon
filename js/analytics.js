@@ -14,13 +14,19 @@
 
   window.PYLON_ANALYTICS_CONFIG = CONFIG;
 
-  // 1. Load Cloudflare Web Analytics beacon if token is configured
-  if (CONFIG.CF_BEACON_TOKEN && !document.querySelector('script[data-cf-beacon]')) {
+  // 1. Load Cloudflare Web Analytics beacon after initial paint (prevents duplicate injection & contention)
+  function mountCloudflareBeacon() {
+    if (!CONFIG.CF_BEACON_TOKEN || document.querySelector('script[data-cf-beacon]')) return;
     const cf = document.createElement('script');
     cf.defer = true;
     cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CONFIG.CF_BEACON_TOKEN }));
     document.head.appendChild(cf);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountCloudflareBeacon, { once: true });
+  } else {
+    mountCloudflareBeacon();
   }
 
   // Session ID (ephemeral per browser tab session, no cookies/PII)
@@ -110,8 +116,12 @@
     getEndpoint: () => (window.PYLON_ANALYTICS_CONFIG && window.PYLON_ANALYTICS_CONFIG.CLOUD_ENDPOINT) || CONFIG.CLOUD_ENDPOINT
   };
 
-  // 2. Track initial page view
-  trackSiteEvent('page_view');
+  // 2. Track initial page view off the critical path
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => trackSiteEvent('page_view'), { timeout: 2000 });
+  } else {
+    setTimeout(() => trackSiteEvent('page_view'), 350);
+  }
 
   // 3. Track key clicks (roster cards, crew portal link, external links, inquiry submit)
   document.addEventListener('click', (e) => {
@@ -130,7 +140,7 @@
   }, { passive: true });
 
   // Track inquiry form submission if present
-  const inqForm = document.getElementById('inqForm');
+  const inqForm = document.getElementById('inquiryForm') || document.getElementById('inqForm');
   if (inqForm) {
     inqForm.addEventListener('submit', () => {
       trackSiteEvent('inquiry_submit', 'Contact Form');

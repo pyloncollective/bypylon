@@ -51,14 +51,24 @@ body.is-loading { overflow: hidden; }
 }
 
 .intro-stage .logo {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
   color: var(--white);
   user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-stage .logo.is-shown {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* First logo fades in; everything after hard-cuts */
-.intro-stage .logo.fade-in { animation: logoFadeIn 260ms ease-out both; }
+.intro-stage .logo.is-shown.fade-in { animation: logoFadeIn 260ms ease-out both; }
 @keyframes logoFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* Black curtain that wipes up from the bottom */
@@ -207,7 +217,6 @@ body.is-loading { overflow: hidden; }
   display: block;
   width: 100%;
   height: auto;
-  opacity: 0.7;
   pointer-events: none;
 }
 
