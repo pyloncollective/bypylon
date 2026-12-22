@@ -9,16 +9,12 @@ body { background: var(--paper); color: var(--ink); font-family: "Archivo", syst
 
 /* ---- Intro ---- */
 .intro { position: fixed; inset: 0; z-index: 10; overflow: hidden; -webkit-tap-highlight-color: transparent; }
-.intro-flash { position: absolute; inset: 0; background: var(--ink); }
-.intro-flash img {
-  position: absolute; inset: 0; margin: auto;
-  width: clamp(128px, 19vw, 184px); height: clamp(128px, 19vw, 184px);
-  object-fit: contain; visibility: hidden;
-}
-.intro-flash img.is-wide { width: clamp(170px, 28vw, 256px); }
-.intro-flash img.is-shown { visibility: visible; }
 .intro-sweater, .intro-glitch { position: absolute; inset: 0; width: 100%; height: 100%; }
-.intro-sweater img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A tiny copy of the logo is built in, so the red sweater is there from the first frame while the sharp one loads */
+.intro-sweater { background: var(--knit) url("data:image/webp;base64,UklGRtAEAABXRUJQVlA4IMQEAABwGwCdASpaAMMAPrVYp04nJSOjJjVZQOAWiU3bq8Zu58N5p91/yPGHG8hs/kj0SNwB51Xoy9AD+odRL6AHlpeyb/f8lbhTlIcFdKDNP8pKYb5mZmZmZmZmQ2W0yMJ3LFxAkCixqjlDAjZKhu4dlhCSmj6rrAOSMLwrI5FOZGV2vZrHKveFALONXh805QfGeDacsliwL0gEkdZkSBzw843nIsw5SmBXzeCAHbPI84ZOEPFm30e4NfB+a9jKvU8R4PPn37I6ojofkMiNCt+q5kM4KShHWyBUu8MTkk1mZmZmaurnXyAA/u8qH86q1tX//8rz9cXx5tWlJhebHo+r49KVoJJVE7q2AMJ4xvte67qj2GHWwF6r7HM3bC0P8+XiBM7Osh0bMGwEQBHHV2UFFQYWQXIq5ZeCGLDPdLSn1Kk9bSmwK8zG6wlFiADawjdBnlFZOWc4e2KnOwIQfQ8//Yt0cN9PJV8E6bR8LICq/as3/D/JYT/YdY79f+JeztwLF28+nNB1r/5AVqlp7y/yo4YHjsQzi01dTXU8pLWzSkxYNxMLJ23ve7Sc+8qrUcF5sYQuPGMZflVY2qahJhAQUK1REH/qK9iQYxFyN/ZaMs0H/XOwX58QzVO0TGVhYaN5OYZFmU8h4uC0JAGUv1s8ZlgUrs9QizSY90pZpStHC2foWgOdHl2GyRAQhYrg7MpVI9Lcgtepu4xKJXfnjHPKjNujE4FgNYJ+RXlwRAE9NegKWiXwSDsuYfTUZz7AYkSP1gZKMnKNhed+x4ymiXWa+goLvFn4mWg4BHCKXwT0z9rgp9iR7nURSiMlNzRf+8vrjYZ+ERL8J33pTsBFF3CN/1TvlyMaEhrirzW+K3xgRWdxOEN0XiGpC8Vfi32O4niFNX++Tg4S7wv+4L9IW8LQwqQ7lCrPQu5+5prveAkmb3tsu0KQ4GYWy3UckfkzDyLX9UkR9X7t3u76zImQE2UpevwKbKXbGq2oAFniE/jNio4kTOt/j/rfwmDqP44oA0mnO7dgFWoOFliXmb6ysH6cVM2+1deWD5/JffXX/er1zwaOTfFWGJPjUpgUvdVgQPclxd+qs/UAdkk2gknGFNappLojZ6iyncTNkN00+Nqu24nogL7QgP0/62TudjtCnj6pcgyXfYdYsqF0H96bRYPDdDRbl21Geqi58ksZO3plnMWIsXS0+M4H2SuSbNGA5xUabQAXU6lEWth6RRoeG4lwZn5wsEA0x8Zmt+5Tc1z3GWvABTV18vyBoXs8nNH1Ae4B3E8Su26hZPUzApeD+AvJtrrAa+Jd56OTMXuGH79V1ZtWWbmXNgibqcgDVms/c82yrjbYd1Vn4SSBE2LYPf39tJqqTcXF4hdBQheNQ+KfLkFTkVP/E3cmwP7beSxDXMN6cxTkPqPSpI7lWyIg2iumK8eJKhVVTAjiP6u9R7SyDGQMsQ7HkPZcEcU0lNV/rY9VwTQmSvQkXqJpdWwPjauJFs6Sp4NgDEgh4C0Iz0KAn3H18ID7buywAxkAnBgIwqEAQwUUHzlIAvdw2nS6bkH1eM+fH165zj9k06Bvo/6xoh8VTFwSYT3VAG2PEc7/T3nVBMmYWMc855LsEJ+h13A/p0hLjggAAA==") center / cover; }
+@media (min-aspect-ratio: 5/4) { .intro-sweater { background-image: url("data:image/webp;base64,UklGRnYDAABXRUJQVlA4IGoDAACwEwCdASqgAFoAPrVaqE4nJaQiJNcY8OAWiUAal1ZuYfAv+nnAPOq9Cu8NegB5b/soPqExss2TNVaPdud4Mt6Kkv2hqOcWlnaSLaxeWg6ZerU2S0iDlPTv043DGV3CSaTrwX2TwQSx6E+gxcOykjiNNpZPhayOf9X0RFbUaoqtFKSFG/PYLuyFQ9Vmjbrlfh2PI050dalzWoM/dsAy+v/lDeWTB0IAAP7u/5/le9Fyf/+Wf/F37LcgfH50aqMPfk2FPf6XNNh7+vR5Hz+C/L0vpi5PxgHZm+L1aAAFg7pE49K6xUTn/EZj3+RhI0HsNBUdOJt8oDBMIIYeuyw9ZwJbLemY+QHxfduJQb9A73Su6fATdV2f+YIYpXAxn65k7EhcOAR6Z/UgSkO8vWieILtpKsjhJnYylsujjNxrvytyp2M2yBfzUN6CegPtCPzkuwOiLmnHhS/mjxstzdZlhVZVVH1bKCz2vXMfpurd8b+5er/4vLqhREsOZMuK7L0cE4YNotkXUETw2ya/zjvKruRuX009vBZo6x4RXKZ/Uq3HULUHP5O8A1xbhR1UxcfZjjqugSRQHu7arbdMrQ3AC+hROG7V9DQ24JGT8x4CRltmC0xQuxOpYhnjHXPz05/YNeEIPr4K75FPLnxao4HDbnxBp007Fx8KQN37bnkoEXu8boUe4qL3ibisRbr45tR6nvNYbid1MI3efje09L5Mye3Ffrr4K/FhnwClPM/vaIRwSoMB2bmjf5A7tzvArwu0Z48+so+waDXxMX6TXGVY1YX3qDI2koVMertAI+HBbBvI8XTEPJallRf7ibBDaO70AGFIMODOblnQWXBMs6Ivq1qSP2IEWcam1E9MEwg+fgsTgFOE2crzq2NHi/ThBx5FLrr24H5s8RSEzxKWqhhZI+uxhMNK5wzgnJIvOjajR9E+y+Pz+WpzY/68eHbbhxAb8REmfJ/Bq5pk53uuDZKPmHH1jES/0Sqo4usmcMCwBWIkZM7Iem6FtXjrWf0sITa3lB6Mi5zK37wefnR/4fVe2CyvJkzQ+Zfdnj7TLpuz12hf0u/0iQpjnKOGYw3YQgK0PAyeWnx+LEzcJgzmpBBPNH3rTGxghBFV0u5dNheJa44HVN55yNyBtgFOeZIIp0aoA0WhBisFt9yfWAAA"); } }
+.intro-sweater img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 180ms linear; }
+.intro-sweater.is-sharp img { opacity: 1; }
 /* Last step: the full-screen blue static melts into the one on the TV */
 .is-melting .intro-glitch { opacity: 0; transition: opacity 650ms ease-in-out; }
 
