@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pylon Pictures: Links</title>
+  <meta name="description" content="A Pylon in a Pear Tree, out December 24 at 9 AM Toronto time. Watch it, book us, or find us online.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pylon Pictures">
+  <meta property="og:title" content="Pylon Pictures">
+  <meta property="og:description" content="Our Christmas special, A Pylon in a Pear Tree. December 24, 9 AM Toronto time.">
+  <meta property="og:url" content="https://pylonpictures.com/links/">
+  <meta property="og:image" content="https://pylonpictures.com/assets/images/pear-tree/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pylonpictures.com/links/">
+  <meta name="theme-color" content="#0d0d0e">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/images/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="../assets/images/links/sweater-tall.webp" type="image/webp" media="(max-aspect-ratio: 1249/1000)">
+  <link rel="preload" as="image" href="../assets/images/links/sweater-wide.webp" type="image/webp" media="(min-aspect-ratio: 5/4)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/links.css">
+</head>
+<body>
+  <!-- Intro: fast logo flash, then the sweater logo, which opens down the middle (js/links.js) -->
+  <div class="intro" id="intro" aria-hidden="true" hidden>
+    <div class="intro-sweater" id="sweater">
+      <picture class="half half--left"><source media="(min-aspect-ratio: 5/4)" srcset="../assets/images/links/sweater-wide.webp"><img src="../assets/images/links/sweater-tall.webp" alt=""></picture>
+      <picture class="half half--right"><source media="(min-aspect-ratio: 5/4)" srcset="../assets/images/links/sweater-wide.webp"><img src="../assets/images/links/sweater-tall.webp" alt=""></picture>
+    </div>
+    <div class="intro-flash" id="flash"></div>
+  </div>
+  <script>
+    // Decide before the first paint whether the intro plays: once per visit, never for reduced motion
+    (function () {
+      var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), seen = false;
+      try { seen = sessionStorage.getItem('pylon_links_intro') === '1'; } catch (e) {}
+      if ((seen && !local) || /[?&]skip\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.getElementById('intro').hidden = false;
+      document.documentElement.classList.add('is-intro');
+    })();
+  </script>
+
+  <main>
+    <!-- js/film.js counts down to data-release, then shows the YouTube link. Keep the date the same as index.html. -->
+    <section class="film" id="film" aria-labelledby="filmTitle">
+      <h1 class="sr-only" id="filmTitle">A Pylon in a Pear Tree</h1>
+      <div class="film-player" id="filmPlayer" data-release="2026-12-24T09:00:00-05:00">
+        <a class="film-play" href="https://youtu.be/uXmOlZWJZP8" target="_blank" rel="noopener" aria-label="Watch A Pylon in a Pear Tree on YouTube">
+          <img src="../assets/images/pear-tree/film-thumbnail.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+          <span class="film-cue" aria-hidden="true">Watch the film</span>
+        </a>
+        <div class="film-tv" role="img" aria-label="A retro TV on a red Christmas sweater, counting down to A Pylon in a Pear Tree on December 24 at 9 AM Toronto time">
+          <picture>
+            <source media="(min-aspect-ratio: 5/4)" srcset="../assets/images/links/tv-wide.webp" width="1920" height="1440">
+            <img src="../assets/images/links/tv-tall.webp" width="1080" height="2340" alt="">
+          </picture>
+          <canvas id="filmStatic" width="429" height="327"></canvas>
+        </div>
+      </div>
+      <script>
+        if (Date.now() < Date.parse(document.getElementById('filmPlayer').dataset.release)) document.getElementById('film').classList.add('is-waiting');
+      </script>
+      <a class="scroll-cue" href="#about">Who we are <span aria-hidden="true">&darr;</span></a>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Pylon Pictures is a Toronto production company.</h2>
+      <p>We make commercials, music videos, short films and branded films, from first treatment to final master.</p>
+      <div class="actions">
+        <a class="btn btn--main" href="../#contact">Book us</a>
+        <a class="btn" href="../">See our work</a>
+      </div>
+      <ul class="socials" aria-label="Find us online">
+        <li>
+          <a href="https://www.instagram.com/pyloncollective/" target="_blank" rel="noopener" aria-label="Pylon on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3ZM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg>
+          </a>
+        </li>
+        <!-- YouTube channel: add the channel address as href, then remove data-needs-link and hidden -->
+        <li data-needs-link hidden>
+          <a aria-label="Pylon on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 5h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm5.8 3.6v6.8l5.9-3.4Z"/></svg>
+          </a>
+        </li>
+      </ul>
+      <p class="fine">Toronto, ON<br>&copy; 2026 Pylon Pictures</p>
+    </section>
+  </main>
+
+  <script src="../js/analytics.js" defer></script>
+  <script src="../js/film.js" defer></script>
+  <script src="../js/links.js" defer></script>
+</body>
+</html>
