@@ -70,7 +70,8 @@
       if (draft.bio && draft.bio.trim()) {
         DATA.info.paragraphs = draft.bio
           .split(/\n\s*\n/)
-          .map((p) => p.trim())
+          // Draft text is untrusted: escape it before it reaches the page as HTML
+          .map((p) => p.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))
           .filter(Boolean);
       }
     }
@@ -223,24 +224,7 @@
         }
       } catch (_) {}
 
-      // If opened with ?live=1 on another device (no local draft), hydrate directly from Cloud Sheet
-      if (!appliedLocal && isLiveParam) {
-        try {
-          const endpoint = window.PYLON_ANALYTICS_CONFIG && window.PYLON_ANALYTICS_CONFIG.CLOUD_ENDPOINT;
-          if (endpoint) {
-            const res = await fetch(`${endpoint}?username=${encodeURIComponent(memberKey)}`);
-            if (res.ok) {
-              const json = await res.json();
-              const cloudDraft = json && json.payload;
-              const cStamp = cloudDraft && (cloudDraft.publishedAt || cloudDraft.updatedAt);
-              if (cStamp && (!DATA.syncedAt || cStamp > DATA.syncedAt)) {
-                const mediaMap = await fetchCloudMediaMap(cloudDraft);
-                mergePortalDraftIntoData(cloudDraft, mediaMap);
-              }
-            }
-          }
-        } catch (_) {}
-      }
+      // Cloud drafts are not loaded on public pages: the cloud script can't verify who wrote them.
     }
     startPortfolioApp();
   }
