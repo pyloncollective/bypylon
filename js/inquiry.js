@@ -1,6 +1,6 @@
 /* ==========================================================================
    PYLON — Studio inquiry (step-by-step contact form)
-   4 steps: Interest → Project → Brief → You. Posts to the same Formspree
+   4 steps: Interest → Project → Brief → You. Posts to the same Pylon
    inbox as the individual portfolio forms, tagged as a studio inquiry.
    ========================================================================== */
 
@@ -8,7 +8,7 @@
   const form = document.getElementById('inquiryForm');
   if (!form) return;
 
-  const ENDPOINT = 'https://formspree.io/f/xrpzyngg';
+  const ENDPOINT = 'https://pylon-intake.jackson-1eb.workers.dev/inquiry';
   const FALLBACK_EMAIL = 'contact@pylonpictures.com';
 
   const steps = Array.from(form.querySelectorAll('.inq-step'));

@@ -3189,7 +3189,7 @@
       roleLine: state.headline.trim() || 'Filmmaker',
       location: (state.basedIn || 'Toronto').replace(/,\s*ON$/i, ''),
       email: state.contactPref === 'studio' ? 'contact@pylonpictures.com' : m.email,
-      formEndpoint: 'https://formspree.io/f/xrpzyngg',
+      formEndpoint: 'https://pylon-intake.jackson-1eb.workers.dev/inquiry',
       contactScopes: splitItems(state.contactScopes || state.primaryCraft),
       landing: {
         // Only the member's own reel / poster — no studio reel stand-in
