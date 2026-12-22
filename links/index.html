@@ -27,12 +27,12 @@
   <link rel="stylesheet" href="../css/links.css">
 </head>
 <body>
-  <!-- Intro: fast logo flash, then the sweater logo, which opens down the middle (js/links.js) -->
+  <!-- Intro: fast logo flash, the sweater logo, then the film's TV glitch into the countdown (js/links.js) -->
   <div class="intro" id="intro" aria-hidden="true" hidden>
     <div class="intro-sweater" id="sweater">
-      <picture class="half half--left"><source media="(min-aspect-ratio: 5/4)" srcset="../assets/images/links/sweater-wide.webp"><img src="../assets/images/links/sweater-tall.webp" alt=""></picture>
-      <picture class="half half--right"><source media="(min-aspect-ratio: 5/4)" srcset="../assets/images/links/sweater-wide.webp"><img src="../assets/images/links/sweater-tall.webp" alt=""></picture>
+      <picture><source media="(min-aspect-ratio: 5/4)" srcset="../assets/images/links/sweater-wide.webp"><img src="../assets/images/links/sweater-tall.webp" alt=""></picture>
     </div>
+    <canvas class="intro-glitch" id="glitch" hidden></canvas>
     <div class="intro-flash" id="flash"></div>
   </div>
   <script>
