@@ -32,6 +32,8 @@
   const heroVideo = document.getElementById('heroVideo');
   const mobileReelMq = window.matchMedia('(max-width: 760px) and (orientation: portrait)');
 
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   let navRaf = 0;
   function syncNavVisibility() {
     navRaf = 0;
@@ -103,6 +105,7 @@
 
   function startHeroReel(fromTop = false) {
     if (!heroVideo || typeof heroVideo.play !== 'function') return;
+    if (reduced) return; // visitors who ask for less motion keep the still poster
     ensureHeroSourceLoaded(false);
     heroVideo.muted = true;
     heroVideo.defaultMuted = true;
@@ -216,7 +219,6 @@
   }
 
   const params = new URLSearchParams(location.search);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shouldSkip = params.has('skip') || params.has('role') || Boolean(location.hash) || reduced;
 
   // Decode mounted stage SVG images directly so bitmaps stay hot in compositor memory

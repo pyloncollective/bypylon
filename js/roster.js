@@ -25,7 +25,11 @@
       row.hidden = !match;
       if (match) shown++;
     });
-    buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.filter === filter));
+    buttons.forEach((b) => {
+      const on = b.dataset.filter === filter;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     count.textContent = String(shown);
 
     const url = new URL(location.href);

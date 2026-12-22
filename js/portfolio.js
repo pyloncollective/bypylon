@@ -249,7 +249,8 @@
       .replace(/"/g, '&quot;');
 
   const BASE_TITLE = document.title;
-  const projects = DATA.projects || [];
+  // Unfilled "Placeholder" slots stay in the data for the crew portal but never show on the page
+  const projects = (DATA.projects || []).filter((p) => !(p.placeholder && /^placeholder$/i.test(p.title)));
   const N = projects.length;
 
   const DWELL_OPEN = 9500;
@@ -433,6 +434,7 @@
   };
 
   if (indexListEl) {
+    if (!N) indexListEl.closest('.band').hidden = true;
     if (hasColumns) {
       indexListEl.innerHTML = DATA.columns
         .map((col, colIdx) => {

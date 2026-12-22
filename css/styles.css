@@ -211,12 +211,25 @@ body.is-loading { overflow: hidden; }
   text-align: center;
   padding: 20px;
 }
-.hero-knockout {
-  position: relative;
+/* Soft shade behind the title so it reads over bright shots */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
   z-index: 1;
+  width: 34%;
+  background: linear-gradient(to right, rgba(13, 13, 14, 0.55), rgba(13, 13, 14, 0.36) 35%, rgba(13, 13, 14, 0.12) 70%, transparent);
+  pointer-events: none;
+}
+.hero-title {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  z-index: 2;
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: calc(100% - 40px);
+  height: calc(min(100%, 100svh) - 40px); /* short screens: never taller than what's visible */
   pointer-events: none;
 }
 
@@ -671,17 +684,135 @@ body.page-roster { background: var(--ink); color: var(--white); }
   color: var(--ink);
   padding: 110px 20px 40px;
 }
-.work-placeholder {
-  height: 50vh;
-  display: grid;
-  place-items: center;
-  border: 1px dashed rgba(13, 13, 14, 0.3);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(13, 13, 14, 0.5);
+.film-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  overflow: hidden;
 }
+/* Countdown TV: shown until release, then for a burst of static over the thumbnail */
+.film-tv { display: none; }
+.is-waiting .film-tv { display: block; }
+.is-waiting .film-play { display: none; }
+.film-tv img { display: block; width: 100%; height: auto; }
+.film-tv canvas,
+.film-tv::after {
+  position: absolute;
+  left: 30.05%;
+  top: 50.026%;
+  width: 29.925%;
+  height: 40.551%;
+}
+.film-tv canvas {
+  -webkit-mask: url("../assets/images/pear-tree/tv-mask.png") center / 100% 100% no-repeat;
+  mask: url("../assets/images/pear-tree/tv-mask.png") center / 100% 100% no-repeat;
+}
+.film-tv::after {
+  content: "";
+  background: url("../assets/images/pear-tree/tv-glass.png") center / 100% 100% no-repeat;
+}
+.is-revealing .film-tv { display: block; position: absolute; inset: 0; animation: filmReveal 1100ms ease-in both; pointer-events: none; }
+.is-revealing .film-tv picture { display: none; }
+.is-revealing .film-tv canvas { inset: 0; width: 100%; height: 100%; -webkit-mask: none; mask: none; }
+.is-revealing .film-tv::after { display: none; }
+@keyframes filmReveal { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .is-revealing .film-tv { animation-duration: 1ms; } }
+.film-meta--waiting, .is-waiting .film-meta--out { display: none; }
+.is-waiting .film-meta--waiting { display: block; }
+.film-play {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.film-play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-cue {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 18px 26px 16px;
+  background: var(--orange);
+  color: var(--ink);
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(16px, 1.9vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.film-play:hover .film-cue,
+.film-play:focus-visible .film-cue { background: var(--ink); color: var(--paper); }
+.film-play:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+.film-info {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-top: 28px;
+}
+.film-title {
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5.6vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.film-title .hl { color: var(--orange); white-space: nowrap; }
+.film-copy p { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; }
+.film-copy .film-meta { margin-top: 0.6em; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Selected work under the featured film */
+.selected {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px 20px;
+  margin-top: 96px;
+  list-style: none;
+}
+.selected-link { display: block; color: inherit; text-decoration: none; }
+.selected-still {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: var(--ink);
+  overflow: hidden;
+}
+.selected-still img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.selected-cue {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 13px 18px 11px;
+  background: var(--orange);
+  color: var(--ink);
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(14px, 1.3vw, 20px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.selected-link:hover .selected-cue,
+.selected-link:focus-visible .selected-cue { background: var(--ink); color: var(--paper); }
+.selected-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.selected-title {
+  display: block;
+  margin-top: 18px;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(26px, 3.2vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.selected-link:hover .selected-title { color: var(--orange); }
+.selected-meta { display: block; margin-top: 10px; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.4; }
 
 /* --------------------------------------------------------------------------
    CONTACT
@@ -930,6 +1061,11 @@ body.page-roster { background: var(--ink); color: var(--white); }
     font-size: 13px;
   }
 }
+.contact-meta a { color: inherit; display: inline-block; padding: 8px 0; margin: -8px 0; }
+.contact-portal { text-decoration: none; opacity: 0.65; }
+.contact-portal:hover, .contact-portal:focus-visible { opacity: 1; }
+.contact-meta a:focus-visible, .nav a:focus-visible, .roster-filters button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.nav a:focus-visible { outline-color: var(--orange); }
 .contact-meta {
   display: flex;
   justify-content: space-between;
@@ -942,6 +1078,14 @@ body.page-roster { background: var(--ink); color: var(--white); }
 
 @media (max-width: 760px) {
   .work { padding: 72px 18px 36px; }
+  .hero::after { width: 46%; }
+  .film-info { grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
+  .is-waiting .film-player { aspect-ratio: 1080 / 1520; }
+  .is-waiting .film-tv canvas,
+  .is-waiting .film-tv::after { left: 9.805%; top: 59.249%; width: 60.293%; height: 32.654%; }
+  .film-cue { padding: 13px 16px 11px; }
+  .selected { grid-template-columns: 1fr; gap: 40px; margin-top: 56px; }
+  .selected-title { margin-top: 14px; font-size: clamp(28px, 8.4vw, 44px); }
   .who { padding: 68px 18px 84px; }
   .who-statement {
     font-size: clamp(25px, 6.85vw, 40px);
@@ -964,4 +1108,16 @@ body.page-roster { background: var(--ink); color: var(--white); }
   .inq-count { order: -1; flex-basis: 100%; margin: 0 0 4px; }
   .inq-nav .inq-btn { flex: 1; }
   .contact-meta { flex-direction: column; gap: 8px; margin-top: 56px; }
+}
+
+/* Upright phones: shorter and in the top corner, above most faces in the vertical reel */
+@media (max-width: 760px) and (orientation: portrait) {
+  .hero-title { left: 14px; top: 16px; height: 46%; }
+}
+
+/* Smallest phones: keep the nav on one line and the longest word unbroken */
+@media (max-width: 374px) {
+  .nav { padding: 12px 10px; }
+  .nav a { font-size: 10px; padding: 6px; letter-spacing: 0.02em; white-space: nowrap; }
+  .who-statement { font-size: 7vw; }
 }
