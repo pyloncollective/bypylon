@@ -18,57 +18,73 @@ body { background: var(--paper); color: var(--ink); font-family: "Archivo", syst
 /* Last step: the full-screen blue static melts into the one on the TV */
 .is-melting .intro-glitch { opacity: 0; transition: opacity 650ms ease-in-out; }
 
-/* ---- Countdown: the sweater fills the screen, and the title and TV always fit inside it ---- */
+/* ---- The TV: it counts down, then plays clips of the film and links to YouTube.
+   The sweater fills the screen, and the title and TV always fit inside it ---- */
 .film {
   --h: max(100vh, 140.8vw);
-  position: relative; height: var(--h); overflow: hidden; background: var(--knit);
+  --w: max(100vw, calc(var(--h) * 0.46154));
+  --gap: calc(var(--h) / 2 - var(--w) * 0.65);     /* knit below the TV */
+  --above: calc(var(--h) / 2 - var(--w) * 0.661);  /* knit above the title */
+  --cue: 26px;                                     /* height of CLICK ME */
+  --need: 118px;                                   /* room for CLICK ME and the button under it */
+  --lift: 0px;                                     /* the TV slides up to make that room */
+  --extra: 0px;                                    /* and a short screen gets a little taller */
+  position: relative; height: calc(var(--h) + var(--extra)); overflow: hidden; background: var(--knit);
 }
-.film-tv { display: none; }
-.is-waiting .film-tv {
-  display: block; position: absolute; left: 50%; top: 50%;
-  width: max(100vw, calc(var(--h) * 0.46154)); transform: translate(-50%, -50%);
+@supports (height: 100svh) { .film { --h: max(100svh, 140.8vw); } }
+.film:not(.is-waiting) { --lift: max(0px, min(var(--need) - var(--gap), var(--above) - 14px)); --extra: max(0px, var(--need) - var(--gap) - var(--lift)); }
+.film-player { position: absolute; inset: 0; }
+.film-tv {
+  position: absolute; left: 50%; top: calc(var(--h) / 2); width: var(--w);
+  transform: translate(-50%, calc(-50% - var(--lift))); transition: transform 700ms ease-in-out;
 }
-.is-waiting .film-play { display: none; }
-.film-tv img { display: block; width: 100%; height: auto; }
-.film-tv canvas, .film-tv::after { position: absolute; left: 9.805%; top: 55.922%; width: 60.293%; height: 21.211%; }
-.film-tv canvas {
+.film-tv picture img { display: block; width: 100%; height: auto; }
+.film-tv canvas, .film-tv::after, .film-screen { position: absolute; left: 9.805%; top: 55.922%; width: 60.293%; height: 21.211%; }
+.film-tv canvas, .film-screen {
   -webkit-mask: url("../assets/images/pear-tree/tv-mask.png") center / 100% 100% no-repeat;
   mask: url("../assets/images/pear-tree/tv-mask.png") center / 100% 100% no-repeat;
 }
-.film-tv::after { content: ""; background: url("../assets/images/pear-tree/tv-glass.png") center / 100% 100% no-repeat; }
-@supports (height: 100svh) { .film { --h: max(100svh, 140.8vw); } }
+.film-tv::after { content: ""; background: url("../assets/images/pear-tree/tv-glass.png") center / 100% 100% no-repeat; pointer-events: none; }
+.film-tv canvas { pointer-events: none; }
+
+/* After release: the link covers the TV and the words under it, not the whole sweater */
+.film-play { position: absolute; inset: 0; pointer-events: none; color: var(--paper); }
+.film-hit { position: absolute; left: 3%; top: 53%; width: 94%; height: 27%; pointer-events: auto; cursor: pointer; }
+.film-screen { overflow: hidden; background: #0b1030; }
+.film-screen img, .film-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-screen video { opacity: 0; }
+.film-screen video.is-playing { opacity: 1; }
+.film-screen video::-webkit-media-controls { display: none !important; }
+.film-cue {
+  position: absolute; left: 50%; top: calc(80% + 12px); height: var(--cue); width: auto; aspect-ratio: 47 / 7; transform: translateX(-50%);
+  overflow: visible; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 2px 0 rgba(50, 0, 6, 0.75)); animation: blink 1.6s steps(1) infinite;
+}
+.film-play:hover .film-cue { color: #ffd23c; animation: none; }
+.is-waiting .film-play { visibility: hidden; }
+.film:not(.is-waiting):not(.is-revealing) .film-tv canvas { display: none; }
+@keyframes blink { 0%, 100% { opacity: 1; } 70% { opacity: 0.25; } }
 
 /* Wide screens */
 @media (min-aspect-ratio: 5/4) {
-  .film { --h: max(100vh, 56.25vw); }
-  .is-waiting .film-tv { width: max(100vw, calc(var(--h) * 1.33333)); }
-  .film-tv canvas, .film-tv::after { left: 30.05%; top: 50.019%; width: 29.925%; height: 30.413%; }
+  .film {
+    --h: max(100vh, 56.25vw);
+    --w: max(100vw, calc(var(--h) * 1.33333));
+    --gap: calc(var(--h) / 2 - var(--w) * 0.261);
+    --above: calc(var(--h) / 2 - var(--w) * 0.2625);
+    --need: 52px;
+  }
+  .film-tv canvas, .film-tv::after, .film-screen { left: 30.05%; top: 50.019%; width: 29.925%; height: 30.413%; }
+  .film-hit { left: 26.5%; top: 45.6%; width: 47%; height: 39.4%; }
+  .film-cue { top: calc(84.8% + 10px); }
   @supports (height: 100svh) { .film { --h: max(100svh, 56.25vw); } }
 }
-
-/* After release: the thumbnail on plain knit */
-.film:not(.is-waiting) { --h: 100vh; background: var(--knit) url("../assets/images/links/knit.webp") center / cover; }
-@supports (height: 100svh) { .film:not(.is-waiting) { --h: 100svh; } }
-.film-player { position: absolute; inset: 0; }
-.film-play {
-  position: absolute; left: 50%; top: 50%; width: min(100%, calc((var(--h) - 160px) * 1.7778)); aspect-ratio: 16 / 9;
-  transform: translate(-50%, -50%); box-shadow: 0 10px 40px rgba(20, 0, 0, 0.55); text-decoration: none;
-}
-.film-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.film-cue {
-  position: absolute; left: 0; bottom: 0; padding: 16px 20px 14px; background: var(--orange); color: var(--ink);
-  font: 400 clamp(18px, 1.9vw, 30px)/1 "Archivo Black", sans-serif; letter-spacing: -0.02em; text-transform: uppercase;
-}
-.film-play:hover .film-cue { background: var(--ink); color: var(--paper); }
-.is-revealing .film-tv { display: block; position: absolute; inset: 0; pointer-events: none; animation: reveal 1100ms ease-in both; }
-.is-revealing .film-tv picture, .is-revealing .film-tv::after { display: none; }
-.is-revealing .film-tv canvas { inset: 0; width: 100%; height: 100%; -webkit-mask: none; mask: none; }
-@keyframes reveal { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
 
 .scroll-cue {
   position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   padding: 12px 16px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
 }
+/* On wide screens it moves to the corner once CLICK ME needs the middle */
+@media (min-aspect-ratio: 5/4) { .film:not(.is-waiting) .scroll-cue { left: auto; right: 20px; transform: none; } }
 
 /* ---- About, booking, socials ---- */
 .about { max-width: 720px; margin: 0 auto; padding: 72px 20px calc(48px + env(safe-area-inset-bottom)); }
@@ -87,6 +103,8 @@ body { background: var(--paper); color: var(--ink); font-family: "Archivo", syst
 .socials svg { width: 28px; height: 28px; }
 .about .fine { margin-top: 48px; font-size: 14px; }
 a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-.btn--main:focus-visible, .film-play:focus-visible, .scroll-cue:focus-visible { outline-color: var(--paper); outline-offset: -6px; }
+.btn--main:focus-visible, .scroll-cue:focus-visible { outline-color: var(--paper); outline-offset: -6px; }
+.film-play:focus-visible { outline: none; }
+.film-play:focus-visible .film-hit { outline: 3px solid var(--paper); outline-offset: 2px; }
 @media (min-width: 620px) { .actions { grid-template-columns: 1fr 1fr; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .is-revealing .film-tv { animation-duration: 1ms; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .film-tv { transition: none; } .film-cue { animation: none; } }

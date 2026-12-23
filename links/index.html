@@ -46,20 +46,24 @@
   </script>
 
   <main>
-    <!-- js/film.js counts down to data-release, then shows the YouTube link. Keep the date the same as index.html. -->
+    <!-- js/film.js counts down to data-release, then js/filmloop.js plays clips on the TV, which links to YouTube. Keep the date the same as index.html. -->
     <section class="film" id="film" aria-labelledby="filmTitle">
       <h1 class="sr-only" id="filmTitle">A Pylon in a Pear Tree</h1>
       <div class="film-player" id="filmPlayer" data-release="2026-12-24T09:00:00-05:00">
-        <a class="film-play" href="https://youtu.be/QEt7gIo5ziw" target="_blank" rel="noopener" aria-label="Watch A Pylon in a Pear Tree on YouTube">
-          <img src="../assets/images/pear-tree/film-thumbnail.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-          <span class="film-cue" aria-hidden="true">Watch the film</span>
-        </a>
-        <div class="film-tv" role="img" aria-label="A retro TV on a red Christmas sweater, counting down to A Pylon in a Pear Tree on December 24 at 9 AM Toronto time">
+        <div class="film-tv">
           <picture>
             <source media="(min-aspect-ratio: 5/4)" srcset="../assets/images/links/tv-wide.webp" width="1920" height="1440">
             <img src="../assets/images/links/tv-tall.webp" width="1080" height="2340" alt="">
           </picture>
-          <canvas id="filmStatic" width="429" height="327"></canvas>
+          <a class="film-play" href="https://youtu.be/QEt7gIo5ziw" target="_blank" rel="noopener" aria-label="Watch A Pylon in a Pear Tree on YouTube">
+            <span class="film-screen">
+              <img src="../assets/images/links/tv-poster.webp" width="640" height="480" alt="" loading="lazy" decoding="async">
+              <video id="filmLoop" src="../assets/videos/pear-tree-tv-loop.mp4" width="640" height="480" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            </span>
+            <span class="film-hit"></span>
+            <svg class="film-cue" viewBox="0 0 47 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h3v1h-3zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM1 6h3v1h-3zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h5v1h-5zM12 0h5v1h-5zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM12 6h5v1h-5zM19 0h3v1h-3zM18 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM19 6h3v1h-3zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM27 1h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM24 3h2v1h-2zM24 4h1v1h-1zM26 4h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM36 0h1v1h-1zM40 0h1v1h-1zM36 1h2v1h-2zM39 1h2v1h-2zM36 2h1v1h-1zM38 2h1v1h-1zM40 2h1v1h-1zM36 3h1v1h-1zM38 3h1v1h-1zM40 3h1v1h-1zM36 4h1v1h-1zM40 4h1v1h-1zM36 5h1v1h-1zM40 5h1v1h-1zM36 6h1v1h-1zM40 6h1v1h-1zM42 0h5v1h-5zM42 1h1v1h-1zM42 2h1v1h-1zM42 3h4v1h-4zM42 4h1v1h-1zM42 5h1v1h-1zM42 6h5v1h-5z"/></svg>
+          </a>
+          <canvas id="filmStatic" width="429" height="327" role="img" aria-label="A retro TV on a red Christmas sweater, counting down to A Pylon in a Pear Tree on December 24 at 9 AM Toronto time"></canvas>
         </div>
       </div>
       <script>
@@ -93,6 +97,7 @@
 
   <script src="../js/analytics.js" defer></script>
   <script src="../js/numbers.js" defer></script>
+  <script src="../js/filmloop.js" defer></script>
   <script src="../js/film.js" defer></script>
   <script src="../js/links.js" defer></script>
 </body>

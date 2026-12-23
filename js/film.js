@@ -20,6 +20,7 @@
   const remaining = () => release - (Date.now() + clockOffset);
   if (remaining() <= 0) {
     film.classList.remove('is-waiting');
+    film.dispatchEvent(new Event('film:out'));
     return;
   }
   film.classList.add('is-waiting');
@@ -117,6 +118,7 @@
     if (left < 60000 && !preloaded) {
       preloaded = true;
       new Image().src = player.querySelector('.film-play img').src;
+      film.dispatchEvent(new Event('film:soon'));
     }
     if (visible && !document.hidden) draw();
   }, reduced ? 500 : 70);
@@ -128,6 +130,7 @@
     clearInterval(timer);
     film.classList.add('is-revealing');
     film.classList.remove('is-waiting');
+    film.dispatchEvent(new Event('film:out'));
     let burst = 0;
     const id = setInterval(() => {
       draw(false);
