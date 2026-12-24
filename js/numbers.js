@@ -30,7 +30,7 @@
     if (inside && url.pathname.includes('/roster/')) return 'Crew ' + url.pathname.split('/').pop().replace('.html', '').replace(/-/g, ' ');
     if (inside) return location.pathname.startsWith('/links') && url.pathname === '/' ? 'See our work' : '';
     if (/youtu\.be$|youtube\.com$/.test(url.hostname)) {
-      if (url.pathname.includes('QEt7gIo5ziw') || url.search.includes('QEt7gIo5ziw')) return 'Watch the film';
+      if (url.pathname.includes('WLd4CU83VUE') || url.search.includes('WLd4CU83VUE')) return 'Watch the film';
       return url.pathname.startsWith('/@') ? 'YouTube channel' : 'Selected work';
     }
     if (/instagram\.com$/.test(url.hostname)) return 'Instagram';
