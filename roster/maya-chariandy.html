@@ -30,6 +30,19 @@
       .cue--columns .cue__roles,
       .cue--columns .cue__watch { grid-column: auto; }
     }
+    /* Festival laurels: under the Biography label on desktop, below the bio on phones */
+    .bio-laurels { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; }
+    .bio-laurels img { display: block; width: 100%; height: auto; }
+    @media (min-width: 961px) {
+      .band--bio .band__label,
+      .band--bio .bio,
+      .bio-laurels { grid-row: 1; }
+      .bio-laurels { grid-column: 1 / span 2; flex-direction: column; max-width: 190px; margin-top: 44px; }
+    }
+    @media (max-width: 960px) {
+      .bio-laurels { grid-column: 1 / -1; margin-top: 36px; }
+      .bio-laurels li { flex: 0 1 170px; }
+    }
   </style>
 </head>
 <body class="page-portfolio is-opening" data-view="home">
@@ -104,6 +117,10 @@
           <p class="bio__sub" id="bioSub">Director, Writer &amp; Actor · Pylon Pictures</p>
           <div id="bioBody"></div>
         </div>
+        <ul class="bio-laurels" aria-label="Festival selections">
+          <li><img src="../assets/images/maya/laurel-oneness-2026.png" width="800" height="518" alt="Official Selection, Oneness Film Festival 2026"></li>
+          <li><img src="../assets/images/maya/laurel-altff-2026.png" width="800" height="518" alt="Official Selection, AltFF Alternative Film Festival 2026"></li>
+        </ul>
       </div>
 
       <div class="band band--facts" id="factsGrid"></div>
